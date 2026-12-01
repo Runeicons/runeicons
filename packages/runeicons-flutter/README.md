@@ -219,7 +219,7 @@ error; they do not compare the output pixel by pixel.
 
 ## Brand logos
 
-The package also bundles 1,125 third-party brand logos. Each one is a
+The package also bundles 1,126 third-party brand logos. Each one is a
 `RuneBrandData` constant on `RuneBrands`, and `RuneBrand` draws it:
 
 ```dart

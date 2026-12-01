@@ -161,7 +161,7 @@ const BrandCard = memo(function BrandCard({
             <a
               href={logo.guidelines ?? logo.site ?? undefined}
               target="_blank"
-              rel="noopener noreferrer"
+              rel={logo.nofollow ? "nofollow noopener noreferrer" : "noopener noreferrer"}
               aria-label={
                 logo.guidelines
                   ? `${logo.name} official logo and brand guidelines`

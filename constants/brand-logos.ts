@@ -10,6 +10,7 @@ export interface BrandLogo {
   license: string;
   tier: BrandLogoTier;
   tone: "light" | "dark";
+  nofollow?: boolean;
 }
 
 export const BRAND_LOGOS: BrandLogo[] = [
@@ -10934,7 +10935,8 @@ export const BRAND_LOGOS: BrandLogo[] = [
     "file": "/brand-logos/mapninja.svg",
     "license": "brand-use",
     "tier": "trademark-only",
-    "tone": "light"
+    "tone": "light",
+    "nofollow": true
   },
   {
     "slug": "steam",

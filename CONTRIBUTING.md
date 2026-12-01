@@ -137,4 +137,6 @@ Step-by-step:
 
 5. **Push and open a pull request** against the `main` branch. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) in all interactions.
 
+6. **Tag the maintainer**: mention [@Nexvyn](https://github.com/Nexvyn) in your pull request or issue to get it reviewed.
+
 > No need to ask for the issue to be assigned. If an issue is open, just start and open a PR. It gets merged after review.

@@ -34,7 +34,7 @@ Clicking a card creates an SVG node with `figma.createNodeFromSvg`, appends it t
 
 ## Brand logos
 
-The **Brands** tab, next to **Icons** at the top of the window, lists 1,125 third-party brand logos from the repository's `public/brand-logos/` folder.
+The **Brands** tab, next to **Icons** at the top of the window, lists 1,126 third-party brand logos from the repository's `public/brand-logos/` folder.
 
 - **Search** box: filters brands by name or slug, case-insensitively. Exact matches are listed first.
 - **Group** dropdown: limits the results to one category, such as AI or Design.
