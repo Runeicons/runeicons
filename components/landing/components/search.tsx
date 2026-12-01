@@ -8,7 +8,7 @@ import * as m from "motion/react-m";
 
 import { EASE_OUT_EXPO_SOFT } from "@/lib/easing";
 import type { IconType } from "@/lib/icons";
-import { getSpriteHref } from "@/lib/icons";
+import { SpriteUse } from "@/lib/icons/inline-sprite";
 import type { IconData } from "@/lib/types";
 
 import { DuotoneIcon } from "../../icons/DuotoneIcon";
@@ -129,7 +129,7 @@ const Search = () => {
                                 animate={{ opacity: 1 }}
                                 transition={{ duration: 0.16, ease: EASE_OUT_EXPO_SOFT }}
                               >
-                                <use href={getSpriteHref(icon.iconType ?? iconType, icon.id)} />
+                                <SpriteUse type={icon.iconType ?? iconType} id={icon.id} />
                               </m.svg>
                             )}
                           </button>

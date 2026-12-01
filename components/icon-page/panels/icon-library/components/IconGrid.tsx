@@ -5,7 +5,7 @@ import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 
 import type { IconType } from "@/lib/icons";
-import { getSpriteHref } from "@/lib/icons";
+import { SpriteUse } from "@/lib/icons/inline-sprite";
 import { STROKE_STYLE_MAP } from "@/lib/stroke-style";
 import { CustomizationState, IconData } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -122,7 +122,7 @@ const GridTile = memo(function GridTile({
                 aria-hidden="true"
                 className={cn("h-5 w-5 select-none", invertInDark && "dark:invert")}
               >
-                <use href={getSpriteHref(icon.iconType ?? iconType, icon.id)} />
+                <SpriteUse type={icon.iconType ?? iconType} id={icon.id} />
               </svg>
             );
           })()}
