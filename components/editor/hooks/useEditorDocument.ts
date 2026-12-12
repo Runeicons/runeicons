@@ -536,6 +536,10 @@ export function useEditorDocument(assets: EditorAssetSummary[]) {
     (assetId: string) => {
       removeFromTrayInStore(assetId, null);
       if (assetId.startsWith("scratch-")) {
+        if (persistTimerRef.current && documentRef.current?.assetId === assetId) {
+          window.clearTimeout(persistTimerRef.current);
+          persistTimerRef.current = 0;
+        }
         removeScratchAsset(assetId);
         removeDocument(assetId);
       }

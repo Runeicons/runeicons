@@ -116,6 +116,7 @@ const loadSvg = async (url: string) => {
   const cached = svgCache.get(url);
   if (cached) return cached;
   const res = await fetch(url);
+  if (!res.ok) throw new Error(`SVG fetch failed: ${res.status}`);
   const text = await res.text();
   const doc = new DOMParser().parseFromString(text, "image/svg+xml");
   const svg = doc.querySelector("svg");
@@ -212,17 +213,19 @@ const SpecimenPlate = ({ iconType, onChange, paused, icon }: SpecimenPlateProps)
         alive = false;
       };
     }
-    loadSvg(url).then(({ vb, paths }) => {
-      if (!alive) return;
-      setView({
-        kind: "vector",
-        type: iconType,
-        vb,
-        paths,
-        anchors: iconType === "normal" ? extractAnchors(paths) : [],
-        key,
-      });
-    });
+    loadSvg(url)
+      .then(({ vb, paths }) => {
+        if (!alive) return;
+        setView({
+          kind: "vector",
+          type: iconType,
+          vb,
+          paths,
+          anchors: iconType === "normal" ? extractAnchors(paths) : [],
+          key,
+        });
+      })
+      .catch(() => {});
     return () => {
       alive = false;
     };

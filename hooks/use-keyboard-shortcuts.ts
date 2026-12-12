@@ -17,7 +17,6 @@ interface Options {
   onPrevCategory?: () => void;
   onNextType?: () => void;
   onPrevType?: () => void;
-  onToggleTab?: () => void;
   trayIcons: IconData[];
   canCopy?: boolean;
   enabled?: boolean;
@@ -49,7 +48,6 @@ export function useKeyboardShortcuts({
   onPrevCategory,
   onNextType,
   onPrevType,
-  onToggleTab,
   trayIcons,
   canCopy,
   enabled = true,
@@ -72,8 +70,9 @@ export function useKeyboardShortcuts({
     c: (e) => {
       if (!mod(e) || e.shiftKey) return false;
       if (window.getSelection()?.toString()) return false;
+      if (!canCopy) return false;
       e.preventDefault();
-      if (canCopy) onCopySvg?.();
+      onCopySvg?.();
       return true;
     },
     e: (e) => {
@@ -92,6 +91,7 @@ export function useKeyboardShortcuts({
       }
       return true;
     },
+    Z: (e) => shortcuts.z(e),
     y: (e) => {
       if (!mod(e)) return false;
       e.preventDefault();
@@ -102,12 +102,6 @@ export function useKeyboardShortcuts({
       if (isTyping(e)) return false;
       e.preventDefault();
       onToggleGrid?.();
-      return true;
-    },
-    t: (e) => {
-      if (isTyping(e)) return false;
-      e.preventDefault();
-      onToggleTab?.();
       return true;
     },
     r: (e) => {
@@ -198,7 +192,6 @@ export const KEYBOARD_SHORTCUTS = [
       { key: "⌘Z / Ctrl+Z", desc: "Undo" },
       { key: "⌘⇧Z / Ctrl+Shift+Z", desc: "Redo" },
       { key: "G", desc: "Toggle Grid" },
-      { key: "T", desc: "Toggle Props/Motion" },
       { key: "R", desc: "Reset (press twice)" },
     ],
   },

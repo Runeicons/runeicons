@@ -277,7 +277,7 @@ export async function generateStandaloneSvg(
       const maskNoiseFilter = effNoiseOn ? ' filter="url(#noise-filter)"' : "";
       innerContent = `
         <defs>
-          <mask id="custom-icon-mask">
+          <mask id="custom-icon-mask" mask-type="alpha">
             <image href="${portableIconUrl}" width="24" height="24" preserveAspectRatio="xMidYMid meet" />
           </mask>
         </defs>
@@ -399,7 +399,7 @@ export async function generateStandaloneSvg(
     </filter>`;
   }
 
-  if (state.iconType === "pixelated") {
+  if (effectiveIconType === "pixelated") {
     defs += `<filter id="pixelate" x="0%" y="0%" width="100%" height="100%">
       <feComponentTransfer>
         <feFuncR type="discrete" tableValues="0 0.25 0.5 0.75 1"/>

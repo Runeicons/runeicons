@@ -7,7 +7,7 @@
 <h1 align="center">runeicons-react-native</h1>
 
 <p align="center">
-  <a href="https://runeicons.com">Rune Icons</a> for React Native, rendered with react-native-svg.<br />357 icons, 917 components, five styles.
+  <a href="https://runeicons.com">Rune Icons</a> for React Native, rendered with react-native-svg.<br />359 icons, 919 components, five styles.
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
   <a href="https://github.com/Runeicons/runeicons/issues">Issues</a>
 </p>
 
-Rune Icons for React Native. The package ships 357 icons in five styles, 917
+Rune Icons for React Native. The package ships 359 icons in five styles, 919
 components in total, each rendered with
 [react-native-svg](https://github.com/software-mansion/react-native-svg).
 The icons are generated from the SVG sources in the Rune Icons repository.

@@ -64,9 +64,11 @@ export function WorkspaceActionBar({
     } catch (error) {
       console.error("Failed to generate SVG:", error);
       if (selectedIcon.url) {
-        const res = await fetch(selectedIcon.url).catch(() => null);
-        if (res?.ok) {
-          return { svg: await res.text(), fallback: true };
+        const svg = await fetch(selectedIcon.url)
+          .then((res) => (res.ok ? res.text() : null))
+          .catch(() => null);
+        if (svg !== null) {
+          return { svg, fallback: true };
         }
       }
       toast.error("Couldn't export this icon.");
@@ -82,25 +84,26 @@ export function WorkspaceActionBar({
     if (!result) return;
     copyToClipboard(result.svg, result.fallback ? "Original SVG (styles not applied)" : label);
   };
-  const downloadSvg = async () => {
-    const result = await getSvgContent();
-    if (!result) return;
-    downloadBlob(
-      result.svg,
-      `${(selectedIcon && iconFileSlug(selectedIcon.name)) || "icon"}.svg`,
-      "image/svg+xml",
-    );
-    if (result.fallback) {
-      toast.warning("Couldn't apply your styles, so the original icon was downloaded.");
-      return;
-    }
-    toast.success("SVG downloaded successfully");
-    if (isAnimated) {
-      toast.info("Animations play when SVG is opened directly in browser or inlined in HTML", {
-        duration: 5000,
-      });
-    }
-  };
+  const downloadSvg = () =>
+    withPending(async () => {
+      const result = await getSvgContent();
+      if (!result) return;
+      downloadBlob(
+        result.svg,
+        `${(selectedIcon && iconFileSlug(selectedIcon.name)) || "icon"}.svg`,
+        "image/svg+xml",
+      );
+      if (result.fallback) {
+        toast.warning("Couldn't apply your styles, so the original icon was downloaded.");
+        return;
+      }
+      toast.success("SVG downloaded successfully");
+      if (isAnimated) {
+        toast.info("Animations play when SVG is opened directly in browser or inlined in HTML", {
+          duration: 5000,
+        });
+      }
+    });
   const runExport =
     <T,>(
       generate: (icon: IconData, state: CustomizationState) => Promise<T>,
@@ -123,6 +126,11 @@ export function WorkspaceActionBar({
     generateJsxComponent,
     (code) => copyToClipboard(code, "JSX Component"),
     "Failed to generate JSX component",
+  );
+  const copyReact = runExport(
+    generateJsxComponent,
+    (code) => copyToClipboard(code, "React Component"),
+    "Failed to generate React component",
   );
   const copyTsx = runExport(
     generateTsxComponent,
@@ -252,16 +260,7 @@ export function WorkspaceActionBar({
                       <span className="font-mono text-[9px] opacity-40">SVG</span>
                     </div>
                   </ActionMenuItem>
-                  <ActionMenuItem
-                    disabled={isPending}
-                    onClick={() => {
-                      if (selectedIcon && state) {
-                        generateJsxComponent(selectedIcon, state).then((code) =>
-                          copyToClipboard(code, "React Component"),
-                        );
-                      }
-                    }}
-                  >
+                  <ActionMenuItem disabled={isPending} onClick={copyReact}>
                     <Braces className="h-4 w-4 text-white/40" />
                     <span>Copy as React</span>
                   </ActionMenuItem>
