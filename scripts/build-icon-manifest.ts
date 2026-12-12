@@ -1,4 +1,4 @@
-#!/usr/bin/env bun
+#!/usr/bin/env tsx
 import { readdirSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join, dirname } from "node:path";
@@ -46,34 +46,89 @@ const FOLDER_TO_TAG: Record<string, string> = {
   tools: "actions",
 };
 
+const ICON_CATEGORY_OVERRIDES: Record<string, string> = {
+  "identity-lock": "security",
+  "identity-lock-open": "security",
+  "identity-shield": "security",
+  "identity-shield-check": "security",
+  "identity-shield-x": "security",
+  "identity-fingerprint-pattern": "security",
+  "tools-map": "location",
+  "tools-map-pin": "location",
+  "code-compass": "location",
+  "other-globe": "location",
+  "nature-earth": "location",
+  "money-bitcoin": "finance",
+  "money-credit-card": "finance",
+  "money-dollar-sign": "finance",
+  "money-euro": "finance",
+  "money-indian-rupee": "finance",
+  "money-pound-sterling": "finance",
+  "money-receipt": "finance",
+  "money-wallet": "finance",
+  "tools-house": "navigation",
+  "indicators-square-arrow-up-right": "navigation",
+  "indicators-square-arrow-out-up-right": "navigation",
+  "arrows-skip-forward": "media",
+  "arrows-step-back": "media",
+  "messaging-contact": "users",
+  "indicators-circle-user": "users",
+  "other-wifi": "hardware",
+  "other-wifi-low": "hardware",
+};
+
 const GLASS_CATEGORY_OVERRIDES: Record<string, string> = {
-  bitcoin: "commerce",
-  creditcard: "commerce",
-  shoppingbag: "commerce",
-  shoppingcart: "commerce",
-  wallet: "commerce",
-  pricetag: "commerce",
+  "credit card": "finance",
+  "shopping bag": "commerce",
+  "shopping cart": "commerce",
+  "price tag": "commerce",
+  "chain link": "dev",
+  "finger print": "security",
+  "magnifying glass": "action",
+  "floppy disk": "files",
+  bitcoin: "finance",
+  wallet: "finance",
+  coin: "finance",
+  rupee: "finance",
+  dollar: "finance",
+  euro: "finance",
+  pound: "finance",
+  receipt: "finance",
+  gift: "commerce",
+  tag: "commerce",
   calender: "time",
   calendar: "time",
   clock: "time",
   history: "time",
   cloud: "weather",
   sun: "weather",
+  sunrise: "weather",
   moon: "weather",
   rain: "weather",
+  rainy: "weather",
   plant: "weather",
+  mountain: "weather",
   bubble: "communication",
   email: "communication",
   envelope: "communication",
   phone: "communication",
+  telephone: "communication",
   mail: "communication",
+  whatsapp: "communication",
+  send: "communication",
   camera: "media",
   microphone: "media",
+  headphone: "media",
   play: "media",
   pause: "media",
+  skip: "media",
+  stop: "media",
+  video: "media",
   volume: "media",
   image: "media",
+  chart: "metrics",
   arrow: "navigation",
+  back: "navigation",
   chevron: "navigation",
   home: "navigation",
   ear: "accessibility",
@@ -82,25 +137,43 @@ const GLASS_CATEGORY_OVERRIDES: Record<string, string> = {
   thumb: "accessibility",
   code: "dev",
   console: "dev",
+  esc: "dev",
   branch: "dev",
   server: "dev",
   terminal: "dev",
-  user: "users",
-  people: "users",
-  contact: "users",
+  tablet: "hardware",
+  television: "hardware",
+  tv: "hardware",
+  wifi: "hardware",
   battery: "hardware",
   printer: "hardware",
-  tv: "hardware",
   laptop: "hardware",
+  lock: "security",
+  unlocked: "security",
+  shield: "security",
+  compass: "location",
+  map: "location",
+  earth: "location",
   archive: "files",
   file: "files",
   folder: "files",
+  import: "files",
   inbox: "files",
   clipboard: "files",
+  info: "feedback",
+  questionmark: "feedback",
+  exclamation: "feedback",
+  x: "feedback",
   bell: "feedback",
   check: "feedback",
   alert: "feedback",
   warning: "feedback",
+  person: "users",
+  user: "users",
+  people: "users",
+  contact: "users",
+  flag: "action",
+  filter: "action",
   bookmark: "action",
   heart: "action",
   star: "action",
@@ -149,14 +222,18 @@ function glassName(filename: string): { name: string; idSlug: string; tagWords: 
   const cleaned = pieces.filter((p) => p.length > 0);
   const name = cleaned.join(" ");
   const idSlug = cleaned.join("-").toLowerCase();
-  const tagWords = cleaned.map((w) => w.toLowerCase()).filter((w) => !/^\d+$/.test(w));
+  const tagWords = cleaned
+    .flatMap((w) => w.toLowerCase().split("-"))
+    .filter((w) => w.length > 0 && !/^\d+$/.test(w));
   return { name, idSlug, tagWords };
 }
 
-function glassCategory(idSlug: string, tagWords: string[]): string {
-  const all = [idSlug, ...tagWords];
+function glassCategory(tagWords: string[]): string {
+  const text = " " + tagWords.join(" ") + " ";
   for (const key of Object.keys(GLASS_CATEGORY_OVERRIDES)) {
-    if (all.some((w) => w.includes(key))) return GLASS_CATEGORY_OVERRIDES[key];
+    if (text.includes(" " + key + " ") || text.includes(" " + key + "s ")) {
+      return GLASS_CATEGORY_OVERRIDES[key];
+    }
   }
   return "misc";
 }
@@ -221,10 +298,16 @@ function buildNormal(): NormalEntry[] {
         name,
         folder,
         basename,
-        category: FOLDER_TO_CATEGORY[folder],
+        category: ICON_CATEGORY_OVERRIDES[id] ?? FOLDER_TO_CATEGORY[folder],
         tags,
         availability,
       });
+    }
+  }
+
+  for (const id of Object.keys(ICON_CATEGORY_OVERRIDES)) {
+    if (!entries.some((e) => e.id === id)) {
+      throw new Error(`ICON_CATEGORY_OVERRIDES has no icon with id "${id}"`);
     }
   }
   return entries;
@@ -247,7 +330,7 @@ function buildGlass(): GlassEntry[] {
       id = `glass-${idSlug}-${suffix}`;
     }
     seen.add(id);
-    const category = glassCategory(idSlug, tagWords);
+    const category = glassCategory(tagWords);
     const tags = ["glass", ...tagWords];
     entries.push({ id, name, filename: file, category, tags });
   }
@@ -271,7 +354,7 @@ function main() {
   };
 
   const header = `// AUTO-GENERATED by scripts/build-icon-manifest.ts
-// Do not edit by hand. Run \`bun scripts/build-icon-manifest.ts\` to regenerate.
+// Do not edit by hand. Run \`pnpm dlx tsx scripts/build-icon-manifest.ts\` to regenerate.
 // Counts: normal=${totals.normal}, duotone=${totals.duotone}, fill=${totals.fill}, pixelated=${totals.pixelated}, glass=${totals.glass}
 
 import type { IconCategory } from "@/lib/types";

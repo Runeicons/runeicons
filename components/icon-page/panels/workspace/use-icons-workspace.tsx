@@ -11,33 +11,15 @@ import { useConfigPersistence } from "@/components/icon-page/panels/properties/h
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import type { useWorkspaceState } from "@/hooks/use-workspace-state";
 import { getIconDataById, resolveLibraryIconType, type StateIconType } from "@/lib/icons";
+import { ICON_CATEGORIES } from "@/lib/icons/categories";
 import { fetchSvgInnerContentRaw, generateStandaloneSvg } from "@/lib/svg-export-utils";
-import type { IconCategory, IconData } from "@/lib/types";
+import type { IconData } from "@/lib/types";
 
 import { WorkspaceActionBar } from "./components/WorkspaceActionBar";
 import { useWorkspaceSelection } from "./hooks/use-workspace-selection";
 import { WorkspacePanel } from "./WorkspacePanel";
 
-const CATEGORIES: IconCategory[] = [
-  "all",
-  "action",
-  "accessibility",
-  "commerce",
-  "communication",
-  "dev",
-  "feedback",
-  "files",
-  "hardware",
-  "layout",
-  "media",
-  "metrics",
-  "misc",
-  "navigation",
-  "time",
-  "users",
-  "weather",
-  "custom",
-];
+const CATEGORIES = ICON_CATEGORIES.map((category) => category.value);
 
 const ICON_TYPES: StateIconType[] = ["normal", "duotone", "fill", "pixelated", "glass"];
 

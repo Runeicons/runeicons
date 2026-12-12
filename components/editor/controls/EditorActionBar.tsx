@@ -136,21 +136,25 @@ export function EditorActionBar({
   const reduceMotion = useReducedMotion();
   const { isPending, withPending } = usePending();
 
-  const getSvgContent = async (): Promise<string> => {
+  const getSvgContent = async (): Promise<string | null> => {
     if (!onGetSvgContent) return "";
     try {
       return await onGetSvgContent();
     } catch (error) {
       console.error("Custom SVG generator failed:", error);
       toast.error("Export failed.");
-      return "";
+      return null;
     }
   };
 
   const downloadSvg = async () => {
     await withPending(async () => {
       const svg = await getSvgContent();
-      if (!svg) return;
+      if (svg === null) return;
+      if (!svg) {
+        toast.error("Nothing to export yet.");
+        return;
+      }
       downloadBlob(svg, "icon.svg", "image/svg+xml");
       toast.success("SVG downloaded successfully");
     });
@@ -331,6 +335,7 @@ export function EditorActionBar({
                 onClick={async () => {
                   await withPending(async () => {
                     const svg = await getSvgContent();
+                    if (svg === null) return;
                     if (svg) {
                       await copyToClipboard(svg, "SVG");
                     } else {

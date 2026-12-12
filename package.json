@@ -9,9 +9,9 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "start": "next start",
-    "icons:manifest": "bun scripts/build-icon-manifest.ts",
-    "icons:sprites": "bun scripts/build-icon-sprites.ts",
-    "docs:readmes": "bun scripts/build-package-docs.ts",
+    "icons:manifest": "pnpm dlx tsx scripts/build-icon-manifest.ts",
+    "icons:sprites": "pnpm dlx tsx scripts/build-icon-sprites.ts",
+    "docs:readmes": "pnpm dlx tsx scripts/build-package-docs.ts",
     "icons:rn": "cd packages/runeicons-react-native && yarn icons"
   },
   "dependencies": {

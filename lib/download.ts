@@ -11,7 +11,8 @@ export function downloadBlob(
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  // Safari may still be reading the blob after the click.
+  setTimeout(() => URL.revokeObjectURL(url), 40000);
 }
 
 export function iconFileSlug(name: string) {

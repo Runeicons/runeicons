@@ -1,0 +1,25 @@
+import type { IconCategory } from "@/lib/types";
+
+export const ICON_CATEGORIES: { value: IconCategory; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "accessibility", label: "Accessibility" },
+  { value: "action", label: "Actions" },
+  { value: "commerce", label: "Commerce" },
+  { value: "communication", label: "Communication" },
+  { value: "dev", label: "Dev & Tech" },
+  { value: "feedback", label: "Feedback" },
+  { value: "files", label: "Files" },
+  { value: "finance", label: "Finance" },
+  { value: "hardware", label: "Hardware" },
+  { value: "layout", label: "Layout" },
+  { value: "location", label: "Location" },
+  { value: "media", label: "Media" },
+  { value: "metrics", label: "Metrics" },
+  { value: "misc", label: "Misc" },
+  { value: "navigation", label: "Navigation" },
+  { value: "security", label: "Security" },
+  { value: "time", label: "Time" },
+  { value: "users", label: "Users" },
+  { value: "weather", label: "Weather" },
+  { value: "custom", label: "Custom" },
+];

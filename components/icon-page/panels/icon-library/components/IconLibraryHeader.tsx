@@ -1,4 +1,4 @@
-import { RefObject, useMemo } from "react";
+import { RefObject } from "react";
 import { ChevronDown, Search, X } from "lucide-react";
 import {
   DropdownMenu,
@@ -7,6 +7,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import { ICON_CATEGORIES } from "@/lib/icons/categories";
 import { IconCategory } from "@/lib/types";
 import { cn } from "@/lib/utils";
 interface HeaderProps {
@@ -25,29 +26,6 @@ export function IconLibraryHeader({
   selectedCategory,
   onCategoryChange,
 }: HeaderProps) {
-  const categories = useMemo<{ value: IconCategory; label: string }[]>(
-    () => [
-      { value: "all", label: "All" },
-      { value: "action", label: "Actions" },
-      { value: "accessibility", label: "Accessibility" },
-      { value: "commerce", label: "Commerce" },
-      { value: "communication", label: "Communication" },
-      { value: "dev", label: "Dev & Tech" },
-      { value: "feedback", label: "Feedback" },
-      { value: "files", label: "Files" },
-      { value: "hardware", label: "Hardware" },
-      { value: "layout", label: "Layout" },
-      { value: "media", label: "Media" },
-      { value: "metrics", label: "Metrics" },
-      { value: "misc", label: "Misc" },
-      { value: "navigation", label: "Navigation" },
-      { value: "time", label: "Time" },
-      { value: "users", label: "Users" },
-      { value: "weather", label: "Weather" },
-      { value: "custom", label: "Custom" },
-    ],
-    [],
-  );
   return (
     <div className="flex items-center gap-2 border-b border-border px-3 pt-3 pb-3">
       <div className="min-w-0 flex-1">
@@ -80,7 +58,7 @@ export function IconLibraryHeader({
           <DropdownMenuTrigger asChild>
             <button
               className="relative flex h-9 min-w-[100px] items-center gap-2 rounded-md border border-border bg-muted/20 px-3 text-xs font-medium whitespace-nowrap text-foreground transition-[scale,background-color] hover:bg-muted/40 focus:outline-none active:scale-[0.96]"
-              aria-label={`Category filter: ${categories.find((c) => c.value === selectedCategory)?.label || "All"}`}
+              aria-label={`Category filter: ${ICON_CATEGORIES.find((c) => c.value === selectedCategory)?.label || "All"}`}
             >
               <svg
                 aria-hidden="true"
@@ -122,13 +100,13 @@ export function IconLibraryHeader({
                 </g>
               </svg>
               <span className="truncate">
-                {categories.find((c) => c.value === selectedCategory)?.label || "All"}
+                {ICON_CATEGORIES.find((c) => c.value === selectedCategory)?.label || "All"}
               </span>
               <ChevronDown className="ml-auto h-3.5 w-3.5 shrink-0 opacity-40" />
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-48" align="end" sideOffset={8}>
-            {categories.map((cat) => (
+            {ICON_CATEGORIES.map((cat) => (
               <DropdownMenuItem
                 key={cat.value}
                 onClick={() => onCategoryChange(cat.value)}
