@@ -1,3 +1,9 @@
+# 0.1.1
+
+- Add the Plant icon (359 icons, 919 variants).
+- Take icon categories from the Rune Icons website, so the package matches its 19 categories.
+- The generator no longer deletes the brand logos in `assets/brands/`.
+
 # 0.1.0
 
 - Initial Flutter package release.

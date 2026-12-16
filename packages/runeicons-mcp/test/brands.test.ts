@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test } from "bun:test";
+import { expect, test } from "vitest";
 
 import {
   BRAND_COUNT,
@@ -12,7 +12,7 @@ import {
   searchBrands,
 } from "../src/brands.js";
 
-const PKG_DIR = join(import.meta.dir, "..");
+const PKG_DIR = join(import.meta.dirname, "..");
 
 test("brand registry counts match the logo set", () => {
   expect(BRAND_COUNT).toBe(BRANDS.length);

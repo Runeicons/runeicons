@@ -1,5 +1,5 @@
-#!/usr/bin/env bun
-import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+#!/usr/bin/env tsx
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -170,6 +170,22 @@ function glassCategory(idSlug: string, tagWords: string[]): string {
   return "misc";
 }
 
+// Categories come from the site manifest so packages match the website.
+function loadSiteCategories(): Map<string, string> {
+  const manifestPath = join(REPO, "lib", "icons", "manifest.generated.ts");
+  if (!existsSync(manifestPath)) throw new Error(`site manifest not found: ${manifestPath}`);
+  const categories = new Map<string, string>();
+  for (const line of readFileSync(manifestPath, "utf8").split(/\r?\n/)) {
+    const match = line.match(/^\s*(\{.*\}),?\s*$/);
+    if (!match) continue;
+    const entry = JSON.parse(match[1]) as { id: string; category: string };
+    categories.set(entry.id, entry.category);
+  }
+  if (categories.size === 0) throw new Error(`no icon categories found in ${manifestPath}`);
+  return categories;
+}
+const siteCategories = loadSiteCategories();
+
 function buildNormalIcons(): GeneratedIcon[] {
   const entries: GeneratedIcon[] = [];
   const keys = new Set<string>();
@@ -188,13 +204,14 @@ function buildNormalIcons(): GeneratedIcon[] {
     const [folder, file] = key.split("/");
     const basename = file.replace(/\.svg$/i, "");
     const tags = [FOLDER_TO_TAG[folder], ...basename.split("-").filter(Boolean)];
+    const id = `${folder}-${basename}`;
     for (const style of STYLES) {
       if (!existsSync(join(PUBLIC, style, folder, file))) continue;
       entries.push({
-        id: `${folder}-${basename}`,
+        id,
         name: titleCaseKebab(basename),
         style,
-        category: FOLDER_TO_CATEGORY[folder],
+        category: siteCategories.get(id) ?? FOLDER_TO_CATEGORY[folder],
         tags,
         file: `${style}/${folder}/${file}`,
       });
@@ -225,7 +242,7 @@ function buildGlassIcons(): GeneratedIcon[] {
       id,
       name,
       style: "glass",
-      category: glassCategory(idSlug, tagWords),
+      category: siteCategories.get(id) ?? glassCategory(idSlug, tagWords),
       tags: ["glass", ...tagWords],
       file: `glass/${file}`,
     });

@@ -118,11 +118,11 @@ PascalCase, and the style is a suffix. The `normal` style has no suffix.
 
 | Style       | Suffix      | Example            | Grid  | Count |
 | :---------- | :---------- | :----------------- | :---- | ----: |
-| `normal`    | none        | `ArrowUp`          | 24x24 |   220 |
+| `normal`    | none        | `ArrowUp`          | 24x24 |   221 |
 | `duotone`   | `Duotone`   | `ArrowUpDuotone`   | 24x24 |   218 |
 | `fill`      | `Fill`      | `ChartPieFill`     | 24x24 |   129 |
 | `pixelated` | `Pixelated` | `ArrowUpPixelated` | 40x40 |   215 |
-| `glass`     | `Glass`     | `ArchiveGlass`     | 24x24 |   135 |
+| `glass`     | `Glass`     | `ArchiveGlass`     | 24x24 |   136 |
 
 Not every icon exists in every style. For example, there is no `ArrowUpFill`.
 Check the table in the browsing section below, or use the manifest, to see
@@ -240,24 +240,29 @@ root when you know the icon at build time.
 
 ## Development
 
-This package is a Yarn 4 workspace in the Rune Icons repository, at
-`packages/runeicons-react-native`. It builds from the repository's root
-`public/` icon directory, so clone the whole repository. The pinned tooling is:
+This package is a standalone pnpm project in the Rune Icons repository, at
+`packages/runeicons-react-native`. It is excluded from the root pnpm workspace.
+It builds from the repository's root `public/` icon directory, so clone the
+whole repository. The pinned tooling is:
 
 - Node 24.13.0 (`.nvmrc`)
-- Yarn 4.11.0 (`packageManager` and `.yarn/releases`)
+- pnpm 10.34.5 (`packageManager`)
+
+pnpm uses `pnpm-workspace.yaml` to include the `example/` app and `.npmrc` to
+set `node-linker=hoisted`, which gives React Native and Expo a flat
+`node_modules`.
 
 Run the commands below from `packages/runeicons-react-native`:
 
-| Command                 | What it does                                                                         |
-| :---------------------- | :----------------------------------------------------------------------------------- |
-| `yarn`                  | Installs dependencies. The `prepare` script runs `yarn icons` and then `yarn build`. |
-| `yarn icons`            | Regenerates `svg/`, `src/icons/` and `src/manifest.ts` from `public/`.               |
-| `yarn build`            | Builds `lib/` (ES modules and type declarations) with `react-native-builder-bob`.    |
-| `yarn typecheck`        | Runs `tsc` with `tsconfig.json`, without emitting files.                             |
-| `yarn lint`             | Runs ESLint on `.js`, `.ts` and `.tsx` files.                                        |
-| `yarn clean`            | Deletes `lib/`, `svg/`, `src/icons/` and `src/manifest.ts`.                          |
-| `yarn example <script>` | Runs a script in the example workspace, such as `start`, `ios`, `android` or `web`.  |
+| Command                     | What it does                                                                            |
+| :-------------------------- | :-------------------------------------------------------------------------------------- |
+| `pnpm install`              | Installs dependencies. The `prepare` script runs `pnpm run icons` and then `bob build`. |
+| `pnpm run icons`            | Regenerates `svg/`, `src/icons/` and `src/manifest.ts` from `public/`.                  |
+| `pnpm run build`            | Builds `lib/` (ES modules and type declarations) with `react-native-builder-bob`.       |
+| `pnpm run typecheck`        | Runs `tsc` with `tsconfig.json`, without emitting files.                                |
+| `pnpm run lint`             | Runs ESLint on `.js`, `.ts` and `.tsx` files.                                           |
+| `pnpm run clean`            | Deletes `lib/`, `svg/`, `src/icons/` and `src/manifest.ts`.                             |
+| `pnpm run example <script>` | Runs a script in the example app, such as `start`, `ios`, `android` or `web`.           |
 
 `svg/`, `src/icons/`, `src/manifest.ts` and `lib/` are generated and listed in
 `.gitignore`. Do not edit them by hand.
@@ -270,9 +275,9 @@ and a detail sheet for each icon that shows the import line and a usage
 snippet.
 
 ```sh
-yarn
-yarn example start
-yarn example ios
+pnpm install
+pnpm run example start
+pnpm run example ios
 ```
 
 The example's `build:ios` and `build:android` scripts expect `ios/` and
@@ -288,7 +293,7 @@ Icon components are generated from the SVG files in the repository's
   one folder per category, with one SVG per icon.
 - `public/glass-icons/` holds the glass set as flat SVG files.
 
-`yarn icons` runs two steps:
+`pnpm run icons` runs two steps:
 
 1. `scripts/prepare-svg.mjs` copies the SVGs into `svg/` and gives each file a
    kebab-case name that carries its style, such as `arrow-up`,
@@ -311,8 +316,8 @@ temporary elements during the SVGR pass and restores them afterwards.
 To regenerate after the source icons change:
 
 ```sh
-yarn icons
-yarn build
+pnpm run icons
+pnpm run build
 ```
 
 ## Credits

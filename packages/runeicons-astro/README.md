@@ -31,7 +31,6 @@ Astro components for [RuneIcons](https://runeicons.com): 350+ icons and 900+ var
 npm install runeicons-astro
 pnpm add runeicons-astro
 yarn add runeicons-astro
-bun add runeicons-astro
 ```
 
 Peer dependency: `astro` version 5 or later, below 8.
@@ -109,7 +108,7 @@ Notes on these helpers:
 
 ## Development
 
-From the repository root (requires [pnpm](https://pnpm.io) and [Bun](https://bun.sh)):
+From the repository root (requires [pnpm](https://pnpm.io)):
 
 ```sh
 pnpm install

@@ -84,7 +84,7 @@ Even `permissive` logos are trademarks. The package's code is Apache-2.0; the lo
 
 ## Development
 
-Requires [pnpm](https://pnpm.io) and [Bun](https://bun.sh). Run these from the repository root:
+Requires [pnpm](https://pnpm.io). Run these from the repository root:
 
 ```sh
 pnpm install

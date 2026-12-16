@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToString } from "react-dom/server";
@@ -47,7 +47,7 @@ test("search matches names and slugs, exact matches first", () => {
 });
 
 test("main entry exports nothing brand related", () => {
-  const source = readFileSync(join(import.meta.dir, "..", "src", "index.tsx"), "utf8");
+  const source = readFileSync(join(import.meta.dirname, "..", "src", "index.tsx"), "utf8");
   expect(source.toLowerCase()).not.toContain("brand");
   expect(Object.keys(main).some((key) => key.toLowerCase().includes("brand"))).toBe(false);
 });

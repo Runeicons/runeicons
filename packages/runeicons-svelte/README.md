@@ -31,7 +31,6 @@ Svelte 5 components for [RuneIcons](https://runeicons.com): 350+ icons and 900+ 
 npm install runeicons-svelte
 pnpm add runeicons-svelte
 yarn add runeicons-svelte
-bun add runeicons-svelte
 ```
 
 Peer dependency: `svelte` version 5 or later. The package ships its Svelte and TypeScript source (there is no compiled `dist/`), so your project must compile `.svelte` files and TypeScript. The component uses `<script lang="ts">`, so the Svelte config needs `vitePreprocess` from `@sveltejs/vite-plugin-svelte` (the standard SvelteKit and Vite Svelte setups include it).
@@ -109,7 +108,7 @@ Notes on these helpers:
 
 ## Development
 
-From the repository root (requires [pnpm](https://pnpm.io) and [Bun](https://bun.sh)):
+From the repository root (requires [pnpm](https://pnpm.io)):
 
 ```sh
 pnpm install

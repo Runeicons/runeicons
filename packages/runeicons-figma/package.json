@@ -3,19 +3,23 @@
   "version": "0.1.0",
   "description": "Figma plugin for RuneIcons: search and insert 350+ icons, 900+ variants in five styles.",
   "license": "Apache-2.0",
+  "type": "module",
   "private": true,
   "repository": {
     "type": "git",
     "url": "https://github.com/Runeicons/runeicons"
   },
   "scripts": {
-    "build": "bun run scripts/build.ts",
+    "build": "tsx scripts/build.ts",
     "typecheck": "tsc --noEmit",
-    "test": "bun run build && bun run typecheck && bun test"
+    "test": "pnpm run build && pnpm run typecheck && vitest run"
   },
   "devDependencies": {
     "@figma/plugin-typings": "^1.143.0",
-    "@types/bun": "^1.4.5",
-    "typescript": "^5.9.3"
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }

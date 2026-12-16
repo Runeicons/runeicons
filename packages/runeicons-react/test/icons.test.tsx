@@ -1,4 +1,5 @@
-import { expect, test } from "bun:test";
+import { expect, test } from "vitest";
+import { build } from "esbuild";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
@@ -8,7 +9,7 @@ import { ICONS } from "../src/icons.generated";
 import { ArchiveGlass, ArrowDown, RuneIcon } from "../src/index";
 import { ICON_COMPONENTS } from "../src/registry.generated";
 
-const SRC = join(import.meta.dir, "..", "src");
+const SRC = join(import.meta.dirname, "..", "src");
 
 const normalize = (html: string) =>
   html
@@ -97,17 +98,20 @@ test("components render without dangerouslySetInnerHTML", () => {
 });
 
 test("importing one icon does not bundle the rest", async () => {
-  const build = (code: string) =>
-    Bun.build({
-      entrypoints: ["entry.tsx"],
-      files: { "entry.tsx": code },
+  const bundle = (code: string) =>
+    build({
+      stdin: { contents: code, loader: "tsx", resolveDir: SRC },
+      bundle: true,
+      write: false,
       minify: true,
-      external: ["react", "react-dom"],
-    }).then(async (result) => (await result.outputs[0]!.text()).length);
+      format: "esm",
+      jsx: "automatic",
+      external: ["react", "react-dom", "react/jsx-runtime"],
+    }).then((result) => result.outputFiles[0]!.text.length);
   const index = join(SRC, "index.tsx").replaceAll("\\", "/");
 
-  const one = await build(`import { ArrowDown } from "${index}"; export default ArrowDown;`);
-  const all = await build(`import { RuneIcon } from "${index}"; export default RuneIcon;`);
+  const one = await bundle(`import { ArrowDown } from "${index}"; export default ArrowDown;`);
+  const all = await bundle(`import { RuneIcon } from "${index}"; export default RuneIcon;`);
   expect(one).toBeLessThan(5_000);
   expect(all).toBeGreaterThan(500_000);
 });

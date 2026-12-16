@@ -176,6 +176,33 @@ const _reservedWords = <String>{
   'yield',
 };
 
+// Categories come from the site manifest so packages match the website.
+Map<String, String> _loadSiteCategories(Directory repoRoot) {
+  final manifest = File(
+    '${repoRoot.path}${Platform.pathSeparator}lib${Platform.pathSeparator}'
+    'icons${Platform.pathSeparator}manifest.generated.ts',
+  );
+  if (!manifest.existsSync()) {
+    throw StateError('Unable to find the site manifest at ${manifest.path}');
+  }
+
+  final entryPattern = RegExp(r'^\s*(\{.*\}),?\s*$');
+  final categories = <String, String>{};
+  for (final line in manifest.readAsLinesSync()) {
+    final match = entryPattern.firstMatch(line);
+    if (match == null) {
+      continue;
+    }
+    final entry = jsonDecode(match.group(1)!) as Map<String, dynamic>;
+    categories[entry['id'] as String] = entry['category'] as String;
+  }
+
+  if (categories.isEmpty) {
+    throw StateError('No icon categories found in ${manifest.path}');
+  }
+  return categories;
+}
+
 void main() {
   final packageDirectory = File.fromUri(Platform.script).parent.parent;
   final repositoryDirectory = packageDirectory.parent.parent;
@@ -187,18 +214,35 @@ void main() {
   );
 
   if (!sourceDirectory.existsSync()) {
-    stderr
-        .writeln('Unable to find the core icon set at ${sourceDirectory.path}');
+    stderr.writeln(
+      'Unable to find the core icon set at ${sourceDirectory.path}',
+    );
     exitCode = 1;
     return;
   }
 
-  if (assetsDirectory.existsSync()) {
-    assetsDirectory.deleteSync(recursive: true);
+  // Only clear the style folders this script writes, so folders it does not
+  // produce (such as the tracked assets/brands/) are left alone.
+  for (final style in [..._styles, 'glass']) {
+    final styleDirectory = Directory(
+      '${assetsDirectory.path}${Platform.pathSeparator}$style',
+    );
+    if (styleDirectory.existsSync()) {
+      styleDirectory.deleteSync(recursive: true);
+    }
   }
 
-  final icons = _readCoreIcons(sourceDirectory, assetsDirectory);
-  final glassIcons = _readGlassIcons(sourceDirectory, assetsDirectory);
+  final siteCategories = _loadSiteCategories(repositoryDirectory);
+  final icons = _readCoreIcons(
+    sourceDirectory,
+    assetsDirectory,
+    siteCategories,
+  );
+  final glassIcons = _readGlassIcons(
+    sourceDirectory,
+    assetsDirectory,
+    siteCategories,
+  );
   final allIcons = [...icons, ...glassIcons];
 
   final output = File(
@@ -206,10 +250,10 @@ void main() {
     '${Platform.pathSeparator}src${Platform.pathSeparator}rune_icons.g.dart',
   );
   output.writeAsStringSync(_generateDart(allIcons));
-  final formatResult = Process.runSync(
-    Platform.resolvedExecutable,
-    ['format', output.path],
-  );
+  final formatResult = Process.runSync(Platform.resolvedExecutable, [
+    'format',
+    output.path,
+  ]);
   if (formatResult.exitCode != 0) {
     stderr.write(formatResult.stderr);
     exitCode = formatResult.exitCode;
@@ -226,19 +270,24 @@ void main() {
     ..writeln('  glass: ${_countStyle(allIcons, 'glass')}');
 }
 
-List<_Icon> _readCoreIcons(Directory source, Directory assets) {
+List<_Icon> _readCoreIcons(
+  Directory source,
+  Directory assets,
+  Map<String, String> siteCategories,
+) {
   final iconsByPath = <String, _Icon>{};
 
   for (final style in _styles) {
     final styleSource = Directory(
       '${source.path}${Platform.pathSeparator}$style',
     );
-    final files = styleSource
-        .listSync(recursive: true)
-        .whereType<File>()
-        .where((file) => file.path.toLowerCase().endsWith('.svg'))
-        .toList()
-      ..sort((a, b) => a.path.compareTo(b.path));
+    final files =
+        styleSource
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((file) => file.path.toLowerCase().endsWith('.svg'))
+            .toList()
+          ..sort((a, b) => a.path.compareTo(b.path));
 
     final styleAssets = Directory(
       '${assets.path}${Platform.pathSeparator}$style',
@@ -271,10 +320,10 @@ List<_Icon> _readCoreIcons(Directory source, Directory assets) {
         () => _Icon(
           id: id,
           name: _titleCaseKebab(basename),
-          category: category,
+          category: siteCategories[id] ?? category,
           tags: [
             tagPrefix,
-            ...basename.split('-').where((tag) => tag.isNotEmpty)
+            ...basename.split('-').where((tag) => tag.isNotEmpty),
           ],
           baseIdentifier: _dartIdentifier(basename),
           defaultStyle: style,
@@ -282,9 +331,7 @@ List<_Icon> _readCoreIcons(Directory source, Directory assets) {
       );
       icon.assetPaths[style] = 'assets/$style/$id.svg';
 
-      file.copySync(
-        '${styleAssets.path}${Platform.pathSeparator}$id.svg',
-      );
+      file.copySync('${styleAssets.path}${Platform.pathSeparator}$id.svg');
     }
   }
 
@@ -293,19 +340,24 @@ List<_Icon> _readCoreIcons(Directory source, Directory assets) {
   return icons;
 }
 
-List<_Icon> _readGlassIcons(Directory source, Directory assets) {
+List<_Icon> _readGlassIcons(
+  Directory source,
+  Directory assets,
+  Map<String, String> siteCategories,
+) {
   final sourceDirectory = Directory(
     '${source.path}${Platform.pathSeparator}glass-icons',
   );
   final assetDirectory = Directory(
     '${assets.path}${Platform.pathSeparator}glass',
   )..createSync(recursive: true);
-  final files = sourceDirectory
-      .listSync()
-      .whereType<File>()
-      .where((file) => file.path.toLowerCase().endsWith('.svg'))
-      .toList()
-    ..sort((a, b) => a.path.compareTo(b.path));
+  final files =
+      sourceDirectory
+          .listSync()
+          .whereType<File>()
+          .where((file) => file.path.toLowerCase().endsWith('.svg'))
+          .toList()
+        ..sort((a, b) => a.path.compareTo(b.path));
 
   final seenIds = <String>{};
   final icons = <_Icon>[];
@@ -322,16 +374,16 @@ List<_Icon> _readGlassIcons(Directory source, Directory assets) {
     final icon = _Icon(
       id: id,
       name: glassName.name,
-      category: _glassCategory(glassName.idSlug, glassName.tagWords),
+      category:
+          siteCategories[id] ??
+          _glassCategory(glassName.idSlug, glassName.tagWords),
       tags: ['glass', ...glassName.tagWords],
       baseIdentifier: _dartIdentifier(id),
       defaultStyle: 'glass',
     );
     icon.assetPaths['glass'] = 'assets/glass/$id.svg';
     icons.add(icon);
-    file.copySync(
-      '${assetDirectory.path}${Platform.pathSeparator}$id.svg',
-    );
+    file.copySync('${assetDirectory.path}${Platform.pathSeparator}$id.svg');
   }
   return icons;
 }
@@ -364,13 +416,12 @@ String _generateDart(List<_Icon> icons) {
   for (final icon in icons) {
     output
       ..writeln(
-          '  static const RuneIconData ${icon.identifier} = RuneIconData(')
+        '  static const RuneIconData ${icon.identifier} = RuneIconData(',
+      )
       ..writeln('    id: ${jsonEncode(icon.id)},')
       ..writeln('    name: ${jsonEncode(icon.name)},')
       ..writeln('    category: ${jsonEncode(icon.category)},')
-      ..writeln(
-        '    tags: [${icon.tags.map(jsonEncode).join(', ')}],',
-      )
+      ..writeln('    tags: [${icon.tags.map(jsonEncode).join(', ')}],')
       ..writeln('    defaultStyle: RuneIconStyle.${icon.defaultStyle},')
       ..writeln('    assetPaths: {');
     for (final style in [..._styles, 'glass']) {
@@ -385,8 +436,7 @@ String _generateDart(List<_Icon> icons) {
       ..writeln();
   }
 
-  output
-    ..writeln('  static const List<RuneIconData> all = [');
+  output..writeln('  static const List<RuneIconData> all = [');
   for (final icon in icons) {
     output.writeln('    ${icon.identifier},');
   }
@@ -417,7 +467,10 @@ String _dartIdentifier(String value) {
     ..removeWhere((word) => word.isEmpty);
   if (words.isEmpty) {
     throw ArgumentError.value(
-        value, 'value', 'Cannot create a Dart identifier');
+      value,
+      'value',
+      'Cannot create a Dart identifier',
+    );
   }
   final first = words.first.toLowerCase();
   final rest = words.skip(1).map(_upperCamel).join();
@@ -432,8 +485,9 @@ String _upperCamel(String value) => value.isEmpty
     : '${value[0].toUpperCase()}${value.substring(1).toLowerCase()}';
 
 _GlassName _glassName(String filename) {
-  final base =
-      filename.replaceFirst(RegExp(r'\.svg$', caseSensitive: false), '').trim();
+  final base = filename
+      .replaceFirst(RegExp(r'\.svg$', caseSensitive: false), '')
+      .trim();
   final pieces = <String>[];
   for (final segment in base.split(RegExp(r'\s+'))) {
     pieces.addAll(_splitPascal(segment));

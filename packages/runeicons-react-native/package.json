@@ -1,6 +1,6 @@
 {
   "name": "runeicons-react-native",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "RuneIcons for React Native — 350+ icons, 900+ variants across five styles, as react-native-svg components.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
@@ -36,10 +36,10 @@
     "icons": "node scripts/prepare-svg.mjs && svgr --config-file svgr.config.cjs -- svg",
     "build": "bob build",
     "clean": "del-cli lib svg src/icons src/manifest.ts",
-    "prepare": "yarn icons && bob build",
+    "prepare": "pnpm run icons && bob build",
     "typecheck": "tsc",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
-    "example": "yarn workspace runeicons-react-native-example"
+    "example": "pnpm --filter runeicons-react-native-example"
   },
   "keywords": [
     "runeicons",
@@ -89,10 +89,7 @@
     "react-native": ">=0.70.0",
     "react-native-svg": ">=15.0.0"
   },
-  "workspaces": [
-    "example"
-  ],
-  "packageManager": "yarn@4.11.0",
+  "packageManager": "pnpm@10.34.5",
   "react-native-builder-bob": {
     "source": "src",
     "output": "lib",

@@ -12,15 +12,15 @@
 </p>
 
 <p align="center">
-  <b>900+ icons</b> · free and open-source · copy any icon as SVG or JSX.
+  <b>350+ icons in 900+ variants</b> · free and open-source · copy any icon as SVG or JSX.
 </p>
 
 <p align="center">
   <a href="https://runeicons.com"><img alt="Website" src="https://img.shields.io/badge/Website-runeicons.com-7c5cff?style=flat-square" /></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/Icons-Apache_2.0-7c5cff?style=flat-square" /></a>
   <!-- npm-total:start -->
-  <a href="#npm-packages"><img alt="total downloads" src="https://img.shields.io/badge/total%20downloads-4%2C707-7c5cff?style=flat-square" /></a>
-  <a href="#npm-packages"><img alt="downloads last 30 days" src="https://img.shields.io/badge/last%2030%20days-1%2C302-7c5cff?style=flat-square" /></a>
+  <a href="#npm-packages"><img alt="total downloads" src="https://img.shields.io/badge/total%20downloads-42%2C198-7c5cff?style=flat-square" /></a>
+  <a href="#npm-packages"><img alt="downloads last 30 days" src="https://img.shields.io/badge/last%2030%20days-37%2C480-7c5cff?style=flat-square" /></a>
   <!-- npm-total:end -->
 </p>
 
@@ -37,15 +37,15 @@ Download counts come straight from the npm registry. A download is not a unique 
 <!-- npm-stats:start -->
 | Package | Version on npm | Last 30 days | All-time |
 | :------ | :------------- | -----------: | -------: |
-| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/javascript.svg" alt="" width="20" height="20" align="center" /> [`runeicons`](https://www.npmjs.com/package/runeicons) | 0.1.0 | 256 | 653 |
-| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/react.svg" alt="" width="20" height="20" align="center" /> [`runeicons-react`](https://www.npmjs.com/package/runeicons-react) | 0.1.1 | 459 | 937 |
-| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/react.svg" alt="" width="20" height="20" align="center" /> [`runeicons-react-native`](https://www.npmjs.com/package/runeicons-react-native) | 0.1.0 | 72 | 470 |
-| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/vuejs.svg" alt="" width="20" height="20" align="center" /> [`runeicons-vue`](https://www.npmjs.com/package/runeicons-vue) | 0.1.0 | 51 | 440 |
-| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/svelte.svg" alt="" width="20" height="20" align="center" /> [`runeicons-svelte`](https://www.npmjs.com/package/runeicons-svelte) | 0.1.0 | 49 | 510 |
-| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/astro.svg" alt="" width="20" height="20" align="center" /> [`runeicons-astro`](https://www.npmjs.com/package/runeicons-astro) | 0.1.0 | 165 | 585 |
-| <img src="https://avatars.githubusercontent.com/u/334137457?v=4&s=40" alt="" width="20" height="20" align="center" /> [`runeicons-brands`](https://www.npmjs.com/package/runeicons-brands) | 0.1.0 | 127 | 509 |
-| <img src="https://cdn.simpleicons.org/modelcontextprotocol/7c5cff" alt="" width="20" height="20" align="center" /> [`runeicons-mcp`](https://www.npmjs.com/package/runeicons-mcp) | 0.1.0 | 123 | 603 |
-| **All 8 packages** | | **1,302** | **4,707** |
+| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/javascript.svg" alt="" width="20" height="20" align="center" /> [`runeicons`](https://www.npmjs.com/package/runeicons) | 0.1.0 | 1,342 | 1,974 |
+| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/react.svg" alt="" width="20" height="20" align="center" /> [`runeicons-react`](https://www.npmjs.com/package/runeicons-react) | 0.1.1 | 35,093 | 36,029 |
+| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/react.svg" alt="" width="20" height="20" align="center" /> [`runeicons-react-native`](https://www.npmjs.com/package/runeicons-react-native) | 0.1.0 | 101 | 588 |
+| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/vuejs.svg" alt="" width="20" height="20" align="center" /> [`runeicons-vue`](https://www.npmjs.com/package/runeicons-vue) | 0.1.0 | 53 | 513 |
+| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/svelte.svg" alt="" width="20" height="20" align="center" /> [`runeicons-svelte`](https://www.npmjs.com/package/runeicons-svelte) | 0.1.0 | 55 | 580 |
+| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/astro.svg" alt="" width="20" height="20" align="center" /> [`runeicons-astro`](https://www.npmjs.com/package/runeicons-astro) | 0.1.0 | 187 | 774 |
+| <img src="https://avatars.githubusercontent.com/u/334137457?v=4&s=40" alt="" width="20" height="20" align="center" /> [`runeicons-brands`](https://www.npmjs.com/package/runeicons-brands) | 0.1.0 | 347 | 844 |
+| <img src="https://cdn.simpleicons.org/modelcontextprotocol/7c5cff" alt="" width="20" height="20" align="center" /> [`runeicons-mcp`](https://www.npmjs.com/package/runeicons-mcp) | 0.1.0 | 302 | 896 |
+| **All 8 packages** | | **37,480** | **42,198** |
 <!-- npm-stats:end -->
 
 ## Features

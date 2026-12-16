@@ -1,6 +1,6 @@
 # runeicons
 
-Rune Icons for Flutter. The package bundles 357 icons in five styles, 917
+Rune Icons for Flutter. The package bundles 359 icons in five styles, 919
 variants in total. Each icon is an SVG, drawn with
 [flutter_svg](https://pub.dev/packages/flutter_svg).
 
@@ -71,11 +71,11 @@ Every icon has up to five styles, listed in `RuneIconStyle`:
 
 | Style     | Value                     | Icons | Description                     |
 | :-------- | :------------------------ | ----: | :------------------------------ |
-| Normal    | `RuneIconStyle.normal`    |   220 | Outline icons on a 24-unit grid |
+| Normal    | `RuneIconStyle.normal`    |   221 | Outline icons on a 24-unit grid |
 | Duotone   | `RuneIconStyle.duotone`   |   218 | Two-tone outline icons          |
 | Fill      | `RuneIconStyle.fill`      |   129 | Solid icons                     |
 | Pixelated | `RuneIconStyle.pixelated` |   215 | Pixel-art icons                 |
-| Glass     | `RuneIconStyle.glass`     |   135 | Glass-look icons with gradients |
+| Glass     | `RuneIconStyle.glass`     |   136 | Glass-look icons with gradients |
 
 Each icon has a `defaultStyle`, which is used when you omit `style`. Most core
 icons default to `normal`. Two icons have no normal style and default to

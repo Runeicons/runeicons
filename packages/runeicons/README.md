@@ -144,11 +144,11 @@ listCategories();
 
 ## Development
 
-From the repository root (requires [pnpm](https://pnpm.io) and [Bun](https://bun.sh)):
+From the repository root (requires [pnpm](https://pnpm.io)):
 
 ```sh
 pnpm install
-pnpm --filter runeicons test    # regenerate data, typecheck, bun test
+pnpm --filter runeicons test    # regenerate data, typecheck, vitest
 pnpm --filter runeicons build   # regenerate data, compile to dist/
 ```
 

@@ -184,26 +184,29 @@ List every category with its total and per-style counts. Use a category name as 
 Example response, from the current icon set:
 
 ```text
-RuneIcons: 357 icons, 917 variants, across 16 categories
+RuneIcons: 359 icons, 919 variants, across 19 categories
 
 category       total  normal  duotone  fill  pixelated  glass
 -------------------------------------------------------------
-accessibility     36       8       7     5          8      8
-action            87      20      20    18         20      9
-commerce          57      15      15    10         14      3
-communication     54      12      12    10         12      8
-dev               55      15      15     7         15      3
-feedback          72      18      18    13         18      5
-files            114      27      27    20         25     15
-hardware          36       8       8     8          8      4
+accessibility     32       8       7     5          8      4
+action            81      17      17    15         17     15
+commerce          32       7       7     7          7      4
+communication     50      11      11     9         11      8
+dev               53      14      14     6         14      5
+feedback          65      15      15    11         15      9
+files            116      27      27    20         25     17
+finance           35       8       8     3          7      9
+hardware          45      10      10     8         10      7
 layout            52      14      14    10         14      0
-media             56      14      13     8         13      8
-metrics           26       8       8     2          8      0
-misc              72       6       6     3          5     52
-navigation        76      24      24     2         24      2
+location          23       5       5     4          5      4
+media             71      16      15    10         15     15
+metrics           30       8       8     2          8      4
+misc              15       3       3     3          2      4
+navigation        80      25      25     2         25      3
+security          29       6       6     5          6      6
 time              29       7       7     3          7      5
-users             52      13      13     6         13      7
-weather           43      11      11     4         11      6
+users             38       9       9     3          9      8
+weather           43      11      10     3         10      9
 ```
 
 ### `search_brands`
@@ -297,7 +300,7 @@ The `tier` field summarizes the license of each logo file: `permissive` (for exa
 
 ## Development
 
-Requires [pnpm](https://pnpm.io) and [Bun](https://bun.sh). Run these from the repository root:
+Requires [pnpm](https://pnpm.io). Run these from the repository root:
 
 ```sh
 pnpm install
@@ -307,7 +310,7 @@ pnpm --filter runeicons-mcp test
 pnpm --filter runeicons-mcp build
 ```
 
-Inside `packages/runeicons-mcp`, the equivalent commands are `bun run generate`, `bun run typecheck`, `bun test`, and `bun run build`.
+Inside `packages/runeicons-mcp`, the equivalent commands are `pnpm run generate`, `pnpm run typecheck`, `pnpm run test` (which runs `vitest run`), and `pnpm run build`.
 
 `generate` runs `scripts/generate-icons.ts`. It reads the SVGs in the repository's `public/` directory and the brand list in `constants/brand-logos.ts`, and does four things:
 

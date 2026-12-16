@@ -24,6 +24,22 @@ const FOLDER_TO_CATEGORY = {
 };
 const FOLDER_TO_TAG = { ...FOLDER_TO_CATEGORY, tools: 'actions' };
 
+// Categories come from the site manifest so packages match the website.
+function loadSiteCategories() {
+  const manifestPath = join(REPO_ROOT, 'lib', 'icons', 'manifest.generated.ts');
+  if (!existsSync(manifestPath)) throw new Error(`site manifest not found: ${manifestPath}`);
+  const categories = new Map();
+  for (const line of readFileSync(manifestPath, 'utf8').split(/\r?\n/)) {
+    const match = line.match(/^\s*(\{.*\}),?\s*$/);
+    if (!match) continue;
+    const entry = JSON.parse(match[1]);
+    categories.set(entry.id, entry.category);
+  }
+  if (categories.size === 0) throw new Error(`no icon categories found in ${manifestPath}`);
+  return categories;
+}
+const siteCategories = loadSiteCategories();
+
 const GLASS_CATEGORY_OVERRIDES = {
   bitcoin: 'commerce', creditcard: 'commerce', shoppingbag: 'commerce',
   shoppingcart: 'commerce', wallet: 'commerce', pricetag: 'commerce',
@@ -134,9 +150,10 @@ function main() {
         claim(slug, `${style}/${folder}/${file}`);
 
         writeFileSync(join(OUT, `${slug}.svg`), theme(readFileSync(join(root, folder, file), 'utf8'), style));
-        record(`${folder}-${basename}`, {
+        const id = `${folder}-${basename}`;
+        record(id, {
           name: titleCase(words),
-          category: FOLDER_TO_CATEGORY[folder],
+          category: siteCategories.get(id) ?? FOLDER_TO_CATEGORY[folder],
           tags: [FOLDER_TO_TAG[folder], ...words],
         }, style, slug);
       }
@@ -165,7 +182,7 @@ function main() {
       writeFileSync(join(OUT, `${slug}.svg`), theme(readFileSync(join(glassRoot, file), 'utf8'), 'glass'));
       record(id, {
         name: titleCase(words),
-        category: hit ? GLASS_CATEGORY_OVERRIDES[hit] : 'misc',
+        category: siteCategories.get(id) ?? (hit ? GLASS_CATEGORY_OVERRIDES[hit] : 'misc'),
         tags: ['glass', ...tagWords],
       }, 'glass', slug);
     }

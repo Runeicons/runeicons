@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, test } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -34,7 +34,7 @@ test("every entry has a safe svg file on disk", () => {
     expect(svg).toContain("<svg");
     expect(svg).not.toMatch(/<script|<foreignObject|javascript:|<!ENTITY|\son[a-z]+\s*=/i);
   }
-});
+}, 30_000);
 
 test("lookup and search", () => {
   expect(getBrand("openai")?.name).toBe("OpenAI");

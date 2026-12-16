@@ -37,17 +37,19 @@
     "access": "public"
   },
   "scripts": {
-    "generate": "bun run scripts/build.ts",
-    "build": "bun run generate",
-    "test": "bun run generate && bun run typecheck && bun test",
+    "generate": "tsx scripts/build.ts",
+    "build": "pnpm run generate",
+    "test": "pnpm run generate && pnpm run typecheck && vitest run",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "bun run build && bun run typecheck && bun test"
+    "prepublishOnly": "pnpm run build && pnpm run typecheck && vitest run"
   },
   "devDependencies": {
-    "@astrojs/compiler": "^2.13.1",
-    "@types/bun": "^1.4.5",
-    "astro": "^7.4.13",
-    "typescript": "^5.9.3"
+    "@astrojs/compiler": "^4.0.0",
+    "@types/node": "^24.0.0",
+    "astro": "^7.5.2",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "astro": ">=5.0.0 <8"

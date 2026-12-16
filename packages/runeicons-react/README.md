@@ -178,7 +178,7 @@ Brand logos are other companies' trademarks, shown for identification only. They
 
 ## Development
 
-From the repository root (requires [pnpm](https://pnpm.io) and [Bun](https://bun.sh)):
+From the repository root (requires [pnpm](https://pnpm.io)):
 
 ```sh
 pnpm install

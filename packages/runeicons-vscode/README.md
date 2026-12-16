@@ -6,7 +6,7 @@ VS Code extension for [RuneIcons](https://runeicons.com). It adds icon id autoco
 
 Once the extension is published, search for **RuneIcons** in the Extensions view (`Ctrl+Shift+X`, or `Cmd+Shift+X` on macOS) and select Install. Its identifier is `Nexvyn.runeicons-vscode`.
 
-To install a local build, package a `.vsix` file and install it with the `code` CLI. This requires [pnpm](https://pnpm.io) and [Bun](https://bun.sh) on your PATH, because the packaging step runs the Bun-based build:
+To install a local build, package a `.vsix` file and install it with the `code` CLI. This requires [pnpm](https://pnpm.io) on your PATH, because the packaging step runs the build (`tsx` and `esbuild`, installed as dev dependencies):
 
 ```sh
 pnpm install
@@ -62,7 +62,7 @@ The extension contributes no settings, snippets, or keybindings. It activates on
 
 ## Development
 
-Requires [pnpm](https://pnpm.io) and [Bun](https://bun.sh). Run the commands from the repository root:
+Requires [pnpm](https://pnpm.io). Run the commands from the repository root:
 
 ```sh
 pnpm install

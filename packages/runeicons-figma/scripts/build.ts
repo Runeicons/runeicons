@@ -1,7 +1,10 @@
-#!/usr/bin/env bun
+#!/usr/bin/env tsx
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { build } from "esbuild";
 
 import { loadBrands } from "../../../scripts/lib/brand-data";
 
@@ -197,21 +200,26 @@ writeFileSync(BRANDS_OUT, brandsBody);
 console.log(`Wrote ${BRANDS_OUT} (${brands.length} brands)`);
 
 const DIST = join(PKG, "dist");
+await mkdir(DIST, { recursive: true });
 
-const code = await Bun.build({
-  entrypoints: [join(PKG, "src", "code.ts")],
-  target: "browser",
+const code = await build({
+  entryPoints: [join(PKG, "src", "code.ts")],
+  bundle: true,
+  platform: "browser",
   format: "cjs",
   external: ["figma"],
+  write: false,
 });
-await Bun.write(join(DIST, "code.js"), code.outputs[0]);
+await writeFile(join(DIST, "code.js"), code.outputFiles[0]!.contents);
 
-const ui = await Bun.build({
-  entrypoints: [join(PKG, "src", "ui.ts")],
-  target: "browser",
+const ui = await build({
+  entryPoints: [join(PKG, "src", "ui.ts")],
+  bundle: true,
+  platform: "browser",
   format: "iife",
+  write: false,
 });
-const uiJs = await ui.outputs[0].text();
+const uiJs = ui.outputFiles[0]!.text;
 
 const uiHtml = `<!doctype html>
 <html>
@@ -271,5 +279,5 @@ const uiHtml = `<!doctype html>
 </html>
 `;
 
-await Bun.write(join(DIST, "ui.html"), uiHtml);
+await writeFile(join(DIST, "ui.html"), uiHtml);
 console.log(`Bundled dist/code.js and dist/ui.html`);

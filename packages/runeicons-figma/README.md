@@ -8,7 +8,7 @@ Once the plugin is listed, install **RuneIcons** from the Figma Community plugin
 
 To load a local build, for development or before the listing is live:
 
-1. Build the plugin from the repository root. This requires [pnpm](https://pnpm.io) and [Bun](https://bun.sh):
+1. Build the plugin from the repository root. This requires [pnpm](https://pnpm.io):
 
    ```sh
    pnpm install
@@ -46,7 +46,7 @@ Brand logos are other companies' trademarks, shown for identification only. They
 
 ## Development
 
-Requires [pnpm](https://pnpm.io) and [Bun](https://bun.sh). Run the commands from the repository root:
+Requires [pnpm](https://pnpm.io). Run the commands from the repository root:
 
 ```sh
 pnpm install
