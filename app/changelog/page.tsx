@@ -17,6 +17,49 @@ type ChangelogEntry = {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "December 16, 2026",
+    title: "Duotone on light theme & matching categories in packages",
+    authors: ["Nexvyn"],
+    items: [
+      "Duotone detail lines are darker on the light theme, so they no longer fade into the white background. Downloaded SVGs keep their original colours.",
+      "Renamed the Weather category to Nature & Weather, since it also holds plants and mountains.",
+      "runeicons-mcp, runeicons-react-native and the Flutter package now use the same categories as the website.",
+      "Added the Plant icon to runeicons-mcp and the Flutter package (359 icons, 919 variants).",
+    ],
+  },
+  {
+    date: "December 12, 2026",
+    title: "New categories, consistent duotone & export fixes",
+    authors: ["Nexvyn"],
+    items: [
+      "Added Security, Location and Finance categories and sorted the glass icons properly: misc went from 52 glass icons to 4.",
+      "Made 43 duotone icons consistent: a grey body with light details.",
+      "Fixed the shield-check duotone preview, where the check mark was almost invisible.",
+      "SVG export no longer downloads an empty file when styling fails, and shows an error instead of a false success.",
+      "Every part of duotone and fill icons now follows the chosen colours.",
+      "Fixed the editor's SVG export, redo with Ctrl+Shift+Z, and Ctrl+C copying text.",
+    ],
+  },
+  {
+    date: "December 1, 2026",
+    title: "Glass icons in Safari & MapNinja",
+    authors: ["Nexvyn", "thirstycode"],
+    items: [
+      "Glass icons now render in Safari in the icon grid and the landing search.",
+      "Added the MapNinja logo to the brand catalog.",
+    ],
+  },
+  {
+    date: "November 21, 2026",
+    title: "Tree-shakeable runeicons-react",
+    authors: ["Nexvyn"],
+    items: [
+      "runeicons-react 0.1.1 ships one component per icon, so importing one icon no longer bundles the whole set.",
+      "Icons render as JSX without dangerouslySetInnerHTML, so they work under a strict Content Security Policy.",
+      "Refreshed the package READMEs with logos, badges and npm download counts.",
+    ],
+  },
+  {
     date: "October 11, 2026",
     title: "Packages on npm & a better brands page",
     authors: ["Nexvyn"],

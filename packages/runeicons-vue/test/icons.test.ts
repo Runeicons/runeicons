@@ -1,5 +1,5 @@
 import { renderToString } from "@vue/server-renderer";
-import { expect, test } from "bun:test";
+import { expect, test } from "vitest";
 import { h } from "vue";
 
 import { availableTypes, buildSvg, getIconById, searchIcons } from "../src/icons";

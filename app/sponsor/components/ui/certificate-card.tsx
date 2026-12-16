@@ -20,13 +20,15 @@ export function CertificateCard({
   flush = false,
   checkout = null,
 }: CertificateCardProps) {
+  const checkoutUnavailable = amount > 0 && !checkout;
+
   const sponsorButton = (
     <Button
-      disabled={amount <= 0}
+      disabled={amount <= 0 || !checkout}
       className="w-full cursor-pointer gap-1 bg-blue-700 px-6 text-body-sm font-medium text-white hover:bg-blue-700/90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
     >
-      <span>Sponsor</span>
-      {amount > 0 ? (
+      <span>{checkoutUnavailable ? "Checkout unavailable" : "Sponsor"}</span>
+      {amount > 0 && !checkoutUnavailable ? (
         <NumberFlow
           value={amount}
           prefix="$"

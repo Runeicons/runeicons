@@ -1,6 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalDependencies": [".nvmrc", ".yarnrc.yml"],
+  "globalDependencies": [".nvmrc", "pnpm-workspace.yaml", ".npmrc"],
   "globalEnv": ["NODE_ENV"],
   "tasks": {
     "build:android": {

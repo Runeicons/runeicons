@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, test } from "vitest";
 
 import { availableTypes, buildSvg, getIconById, searchIcons } from "../src/icons";
 import { ICONS } from "../src/icons.generated";

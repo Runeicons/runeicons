@@ -31,7 +31,6 @@ Vue 3 components for [RuneIcons](https://runeicons.com): 350+ icons and 900+ var
 npm install runeicons-vue
 pnpm add runeicons-vue
 yarn add runeicons-vue
-bun add runeicons-vue
 ```
 
 Peer dependency: `vue` version 3.5 or later.
@@ -111,7 +110,7 @@ Notes on these helpers:
 
 ## Development
 
-From the repository root (requires [pnpm](https://pnpm.io) and [Bun](https://bun.sh)):
+From the repository root (requires [pnpm](https://pnpm.io)):
 
 ```sh
 pnpm install

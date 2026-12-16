@@ -40,7 +40,7 @@ export function GET() {
 
 Icons can be copied from the site with nothing to install, or installed from npm.
 
-npm packages (all published, version 0.1.0):
+npm packages (all published):
 
 - \`runeicons\`: raw SVG data and a buildSvg helper
 - \`runeicons-react\`: one component per icon (such as \`ArrowDown\`), plus a \`RuneIcon\` component

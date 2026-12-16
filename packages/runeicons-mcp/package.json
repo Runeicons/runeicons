@@ -1,6 +1,6 @@
 {
   "name": "runeicons-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server exposing the RuneIcons library (350+ icons, 900+ variants across 5 styles) and 1,100+ third-party brand logos to AI agents: search icons and brands, resolve metadata, and get ready-to-use SVG source.",
   "license": "Apache-2.0",
   "type": "module",
@@ -39,13 +39,15 @@
   },
   "devDependencies": {
     "@types/node": "^25.9.9",
-    "typescript": "^6.0.3"
+    "tsx": "^4.20.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   },
   "scripts": {
-    "generate": "bun scripts/generate-icons.ts",
+    "generate": "tsx scripts/generate-icons.ts",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "bun run generate && bun test",
-    "prepublishOnly": "bun run generate && bun run typecheck && bun run test && bun run build"
+    "test": "pnpm run generate && vitest run",
+    "prepublishOnly": "pnpm run generate && pnpm run typecheck && pnpm run test && pnpm run build"
   }
 }

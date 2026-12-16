@@ -264,7 +264,7 @@ abstract final class RuneIcons {
   static const RuneIconData skipForward = RuneIconData(
     id: "arrows-skip-forward",
     name: "Skip Forward",
-    category: "navigation",
+    category: "media",
     tags: ["navigation", "skip", "forward"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -278,7 +278,7 @@ abstract final class RuneIcons {
   static const RuneIconData stepBack = RuneIconData(
     id: "arrows-step-back",
     name: "Step Back",
-    category: "navigation",
+    category: "media",
     tags: ["navigation", "step", "back"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -357,7 +357,7 @@ abstract final class RuneIcons {
   static const RuneIconData compass = RuneIconData(
     id: "code-compass",
     name: "Compass",
-    category: "dev",
+    category: "location",
     tags: ["dev", "compass"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1022,7 +1022,7 @@ abstract final class RuneIcons {
   static const RuneIconData fingerprintPattern = RuneIconData(
     id: "identity-fingerprint-pattern",
     name: "Fingerprint Pattern",
-    category: "users",
+    category: "security",
     tags: ["users", "fingerprint", "pattern"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1036,7 +1036,7 @@ abstract final class RuneIcons {
   static const RuneIconData lock = RuneIconData(
     id: "identity-lock",
     name: "Lock",
-    category: "users",
+    category: "security",
     tags: ["users", "lock"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1050,7 +1050,7 @@ abstract final class RuneIcons {
   static const RuneIconData lockOpen = RuneIconData(
     id: "identity-lock-open",
     name: "Lock Open",
-    category: "users",
+    category: "security",
     tags: ["users", "lock", "open"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1090,7 +1090,7 @@ abstract final class RuneIcons {
   static const RuneIconData shield = RuneIconData(
     id: "identity-shield",
     name: "Shield",
-    category: "users",
+    category: "security",
     tags: ["users", "shield"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1104,7 +1104,7 @@ abstract final class RuneIcons {
   static const RuneIconData shieldCheck = RuneIconData(
     id: "identity-shield-check",
     name: "Shield Check",
-    category: "users",
+    category: "security",
     tags: ["users", "shield", "check"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1118,7 +1118,7 @@ abstract final class RuneIcons {
   static const RuneIconData shieldX = RuneIconData(
     id: "identity-shield-x",
     name: "Shield X",
-    category: "users",
+    category: "security",
     tags: ["users", "shield", "x"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1283,7 +1283,7 @@ abstract final class RuneIcons {
   static const RuneIconData circleUser = RuneIconData(
     id: "indicators-circle-user",
     name: "Circle User",
-    category: "feedback",
+    category: "users",
     tags: ["feedback", "circle", "user"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1365,7 +1365,7 @@ abstract final class RuneIcons {
   static const RuneIconData squareArrowOutUpRight = RuneIconData(
     id: "indicators-square-arrow-out-up-right",
     name: "Square Arrow Out Up Right",
-    category: "feedback",
+    category: "navigation",
     tags: ["feedback", "square", "arrow", "out", "up", "right"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1381,7 +1381,7 @@ abstract final class RuneIcons {
   static const RuneIconData squareArrowUpRight = RuneIconData(
     id: "indicators-square-arrow-up-right",
     name: "Square Arrow Up Right",
-    category: "feedback",
+    category: "navigation",
     tags: ["feedback", "square", "arrow", "up", "right"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1645,7 +1645,7 @@ abstract final class RuneIcons {
   static const RuneIconData contact = RuneIconData(
     id: "messaging-contact",
     name: "Contact",
-    category: "communication",
+    category: "users",
     tags: ["communication", "contact"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1922,7 +1922,7 @@ abstract final class RuneIcons {
   static const RuneIconData bitcoin = RuneIconData(
     id: "money-bitcoin",
     name: "Bitcoin",
-    category: "commerce",
+    category: "finance",
     tags: ["commerce", "bitcoin"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1934,7 +1934,7 @@ abstract final class RuneIcons {
   static const RuneIconData creditCard = RuneIconData(
     id: "money-credit-card",
     name: "Credit Card",
-    category: "commerce",
+    category: "finance",
     tags: ["commerce", "credit", "card"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1948,7 +1948,7 @@ abstract final class RuneIcons {
   static const RuneIconData dollarSign = RuneIconData(
     id: "money-dollar-sign",
     name: "Dollar Sign",
-    category: "commerce",
+    category: "finance",
     tags: ["commerce", "dollar", "sign"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1961,7 +1961,7 @@ abstract final class RuneIcons {
   static const RuneIconData euro = RuneIconData(
     id: "money-euro",
     name: "Euro",
-    category: "commerce",
+    category: "finance",
     tags: ["commerce", "euro"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -1988,7 +1988,7 @@ abstract final class RuneIcons {
   static const RuneIconData indianRupee = RuneIconData(
     id: "money-indian-rupee",
     name: "Indian Rupee",
-    category: "commerce",
+    category: "finance",
     tags: ["commerce", "indian", "rupee"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -2015,7 +2015,7 @@ abstract final class RuneIcons {
   static const RuneIconData poundSterling = RuneIconData(
     id: "money-pound-sterling",
     name: "Pound Sterling",
-    category: "commerce",
+    category: "finance",
     tags: ["commerce", "pound", "sterling"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -2028,7 +2028,7 @@ abstract final class RuneIcons {
   static const RuneIconData receipt = RuneIconData(
     id: "money-receipt",
     name: "Receipt",
-    category: "commerce",
+    category: "finance",
     tags: ["commerce", "receipt"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -2112,7 +2112,7 @@ abstract final class RuneIcons {
   static const RuneIconData wallet = RuneIconData(
     id: "money-wallet",
     name: "Wallet",
-    category: "commerce",
+    category: "finance",
     tags: ["commerce", "wallet"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -2192,7 +2192,7 @@ abstract final class RuneIcons {
   static const RuneIconData earth = RuneIconData(
     id: "nature-earth",
     name: "Earth",
-    category: "weather",
+    category: "location",
     tags: ["weather", "earth"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -2215,6 +2215,15 @@ abstract final class RuneIcons {
       RuneIconStyle.fill: "assets/fill/nature-moon.svg",
       RuneIconStyle.pixelated: "assets/pixelated/nature-moon.svg",
     },
+  );
+
+  static const RuneIconData plant = RuneIconData(
+    id: "nature-plant",
+    name: "Plant",
+    category: "weather",
+    tags: ["weather", "plant"],
+    defaultStyle: RuneIconStyle.normal,
+    assetPaths: {RuneIconStyle.normal: "assets/normal/nature-plant.svg"},
   );
 
   static const RuneIconData sun = RuneIconData(
@@ -2287,7 +2296,7 @@ abstract final class RuneIcons {
   static const RuneIconData globe = RuneIconData(
     id: "other-globe",
     name: "Globe",
-    category: "misc",
+    category: "location",
     tags: ["misc", "globe"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -2313,7 +2322,7 @@ abstract final class RuneIcons {
   static const RuneIconData wifi = RuneIconData(
     id: "other-wifi",
     name: "Wifi",
-    category: "misc",
+    category: "hardware",
     tags: ["misc", "wifi"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -2326,7 +2335,7 @@ abstract final class RuneIcons {
   static const RuneIconData wifiLow = RuneIconData(
     id: "other-wifi-low",
     name: "Wifi Low",
-    category: "misc",
+    category: "hardware",
     tags: ["misc", "wifi", "low"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -2827,7 +2836,7 @@ abstract final class RuneIcons {
   static const RuneIconData house = RuneIconData(
     id: "tools-house",
     name: "House",
-    category: "action",
+    category: "navigation",
     tags: ["actions", "house"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -2854,7 +2863,7 @@ abstract final class RuneIcons {
   static const RuneIconData map = RuneIconData(
     id: "tools-map",
     name: "Map",
-    category: "action",
+    category: "location",
     tags: ["actions", "map"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -2868,7 +2877,7 @@ abstract final class RuneIcons {
   static const RuneIconData mapPin = RuneIconData(
     id: "tools-map-pin",
     name: "Map Pin",
-    category: "action",
+    category: "location",
     tags: ["actions", "map", "pin"],
     defaultStyle: RuneIconStyle.normal,
     assetPaths: {
@@ -3039,7 +3048,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassBack2 = RuneIconData(
     id: "glass-back-2",
     name: "Back 2",
-    category: "misc",
+    category: "navigation",
     tags: ["glass", "back"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-back-2.svg"},
@@ -3106,7 +3115,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassBitcoin2 = RuneIconData(
     id: "glass-bitcoin-2",
     name: "Bitcoin 2",
-    category: "commerce",
+    category: "finance",
     tags: ["glass", "bitcoin"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-bitcoin-2.svg"},
@@ -3189,7 +3198,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassChainLink31 = RuneIconData(
     id: "glass-chain-link-3-1",
     name: "Chain Link 3 1",
-    category: "misc",
+    category: "dev",
     tags: ["glass", "chain", "link"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-chain-link-3-1.svg"},
@@ -3198,7 +3207,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassChart42 = RuneIconData(
     id: "glass-chart-4-2",
     name: "Chart 4 2",
-    category: "misc",
+    category: "metrics",
     tags: ["glass", "chart"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-chart-4-2.svg"},
@@ -3207,7 +3216,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassChart52 = RuneIconData(
     id: "glass-chart-5-2",
     name: "Chart 5 2",
-    category: "misc",
+    category: "metrics",
     tags: ["glass", "chart"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-chart-5-2.svg"},
@@ -3236,7 +3245,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassCircleInfo1 = RuneIconData(
     id: "glass-circle-info-1",
     name: "Circle Info 1",
-    category: "misc",
+    category: "feedback",
     tags: ["glass", "circle", "info"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-circle-info-1.svg"},
@@ -3245,7 +3254,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassCirclePerson = RuneIconData(
     id: "glass-circle-person",
     name: "Circle Person",
-    category: "misc",
+    category: "users",
     tags: ["glass", "circle", "person"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-circle-person.svg"},
@@ -3254,7 +3263,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassCircleQuestionmark1 = RuneIconData(
     id: "glass-circle-questionmark-1",
     name: "Circle Questionmark 1",
-    category: "misc",
+    category: "feedback",
     tags: ["glass", "circle", "questionmark"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {
@@ -3265,7 +3274,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassCircleX1 = RuneIconData(
     id: "glass-circle-x-1",
     name: "Circle X 1",
-    category: "misc",
+    category: "feedback",
     tags: ["glass", "circle", "x"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-circle-x-1.svg"},
@@ -3346,7 +3355,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassCoinRupees2 = RuneIconData(
     id: "glass-coin-rupees-2",
     name: "Coin Rupees 2",
-    category: "misc",
+    category: "finance",
     tags: ["glass", "coin", "rupees"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-coin-rupees-2.svg"},
@@ -3355,7 +3364,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassCompassRound2 = RuneIconData(
     id: "glass-compass-round-2",
     name: "Compass Round 2",
-    category: "misc",
+    category: "location",
     tags: ["glass", "compass", "round"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-compass-round-2.svg"},
@@ -3364,7 +3373,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassCompassSquare1 = RuneIconData(
     id: "glass-compass-square-1",
     name: "Compass Square 1",
-    category: "misc",
+    category: "location",
     tags: ["glass", "compass", "square"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {
@@ -3393,7 +3402,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassCreditCard = RuneIconData(
     id: "glass-credit-card",
     name: "Credit Card",
-    category: "action",
+    category: "finance",
     tags: ["glass", "credit", "card"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-credit-card.svg"},
@@ -3402,7 +3411,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassDollar2 = RuneIconData(
     id: "glass-dollar-2",
     name: "Dollar 2",
-    category: "misc",
+    category: "finance",
     tags: ["glass", "dollar"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-dollar-2.svg"},
@@ -3420,7 +3429,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassEarth2 = RuneIconData(
     id: "glass-earth-2",
     name: "Earth 2",
-    category: "accessibility",
+    category: "location",
     tags: ["glass", "earth"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-earth-2.svg"},
@@ -3447,7 +3456,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassEscGlass = RuneIconData(
     id: "glass-esc-glass",
     name: "Esc glass",
-    category: "misc",
+    category: "dev",
     tags: ["glass", "esc", "glass"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-esc-glass.svg"},
@@ -3456,7 +3465,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassEuro2 = RuneIconData(
     id: "glass-euro-2",
     name: "Euro 2",
-    category: "misc",
+    category: "finance",
     tags: ["glass", "euro"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-euro-2.svg"},
@@ -3465,7 +3474,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassExclamationTriangle1 = RuneIconData(
     id: "glass-exclamation-triangle-1",
     name: "Exclamation Triangle 1",
-    category: "misc",
+    category: "feedback",
     tags: ["glass", "exclamation", "triangle"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {
@@ -3548,7 +3557,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassFilter12 = RuneIconData(
     id: "glass-filter-1-2",
     name: "Filter 1 2",
-    category: "misc",
+    category: "action",
     tags: ["glass", "filter"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-filter-1-2.svg"},
@@ -3557,7 +3566,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassFingerPrint11 = RuneIconData(
     id: "glass-finger-print-1-1",
     name: "Finger Print 1 1",
-    category: "misc",
+    category: "security",
     tags: ["glass", "finger", "print"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {
@@ -3568,7 +3577,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassFlag12 = RuneIconData(
     id: "glass-flag-1-2",
     name: "Flag 1 2",
-    category: "misc",
+    category: "action",
     tags: ["glass", "flag"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-flag-1-2.svg"},
@@ -3577,7 +3586,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassFlag22 = RuneIconData(
     id: "glass-flag-2-2",
     name: "Flag 2 2",
-    category: "misc",
+    category: "action",
     tags: ["glass", "flag"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-flag-2-2.svg"},
@@ -3631,7 +3640,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassGift = RuneIconData(
     id: "glass-gift",
     name: "Gift",
-    category: "misc",
+    category: "commerce",
     tags: ["glass", "gift"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-gift.svg"},
@@ -3640,7 +3649,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassHeart22 = RuneIconData(
     id: "glass-heart-2-2",
     name: "Heart 2 2",
-    category: "accessibility",
+    category: "action",
     tags: ["glass", "heart"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-heart-2-2.svg"},
@@ -3669,7 +3678,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassImport = RuneIconData(
     id: "glass-import",
     name: "Import",
-    category: "misc",
+    category: "files",
     tags: ["glass", "import"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-import.svg"},
@@ -3678,7 +3687,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassLock1 = RuneIconData(
     id: "glass-lock-1",
     name: "Lock 1",
-    category: "misc",
+    category: "security",
     tags: ["glass", "lock"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-lock-1.svg"},
@@ -3687,7 +3696,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassMagnifyingGlass2 = RuneIconData(
     id: "glass-magnifying-glass-2",
     name: "Magnifying Glass 2",
-    category: "misc",
+    category: "action",
     tags: ["glass", "magnifying", "glass"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {
@@ -3698,7 +3707,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassMapPin2 = RuneIconData(
     id: "glass-map-pin-2",
     name: "Map Pin 2",
-    category: "misc",
+    category: "location",
     tags: ["glass", "map", "pin"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-map-pin-2.svg"},
@@ -3707,7 +3716,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassMicrophone2 = RuneIconData(
     id: "glass-microphone-2",
     name: "Microphone 2",
-    category: "communication",
+    category: "media",
     tags: ["glass", "microphone"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-microphone-2.svg"},
@@ -3716,7 +3725,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassMicrophoneOff2 = RuneIconData(
     id: "glass-microphone-off-2",
     name: "Microphone Off 2",
-    category: "communication",
+    category: "media",
     tags: ["glass", "microphone", "off"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {
@@ -3790,7 +3799,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassPieChart12 = RuneIconData(
     id: "glass-pie-chart-1-2",
     name: "Pie Chart 1 2",
-    category: "misc",
+    category: "metrics",
     tags: ["glass", "pie", "chart"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-pie-chart-1-2.svg"},
@@ -3799,10 +3808,19 @@ abstract final class RuneIcons {
   static const RuneIconData glassPieChart22 = RuneIconData(
     id: "glass-pie-chart-2-2",
     name: "Pie Chart 2 2",
-    category: "misc",
+    category: "metrics",
     tags: ["glass", "pie", "chart"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-pie-chart-2-2.svg"},
+  );
+
+  static const RuneIconData glassPlant = RuneIconData(
+    id: "glass-plant",
+    name: "Plant",
+    category: "weather",
+    tags: ["glass", "plant"],
+    defaultStyle: RuneIconStyle.glass,
+    assetPaths: {RuneIconStyle.glass: "assets/glass/glass-plant.svg"},
   );
 
   static const RuneIconData glassPlay2 = RuneIconData(
@@ -3826,7 +3844,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassPound2 = RuneIconData(
     id: "glass-pound-2",
     name: "Pound 2",
-    category: "misc",
+    category: "finance",
     tags: ["glass", "pound"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-pound-2.svg"},
@@ -3844,7 +3862,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassReceiptBill = RuneIconData(
     id: "glass-receipt-bill",
     name: "Receipt Bill",
-    category: "misc",
+    category: "finance",
     tags: ["glass", "receipt", "bill"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-receipt-bill.svg"},
@@ -3853,7 +3871,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassSend = RuneIconData(
     id: "glass-send",
     name: "Send",
-    category: "misc",
+    category: "communication",
     tags: ["glass", "send"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-send.svg"},
@@ -3871,7 +3889,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassSettingsGear12 = RuneIconData(
     id: "glass-settings-gear-1-2",
     name: "Settings Gear 1 2",
-    category: "accessibility",
+    category: "action",
     tags: ["glass", "settings", "gear"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {
@@ -3882,7 +3900,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassSettingsGear22 = RuneIconData(
     id: "glass-settings-gear-2-2",
     name: "Settings Gear 2 2",
-    category: "accessibility",
+    category: "action",
     tags: ["glass", "settings", "gear"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {
@@ -3915,7 +3933,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassShield1 = RuneIconData(
     id: "glass-shield-1",
     name: "Shield 1",
-    category: "misc",
+    category: "security",
     tags: ["glass", "shield"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-shield-1.svg"},
@@ -3924,7 +3942,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassShieldCheck1 = RuneIconData(
     id: "glass-shield-check-1",
     name: "Shield Check 1",
-    category: "feedback",
+    category: "security",
     tags: ["glass", "shield", "check"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-shield-check-1.svg"},
@@ -3933,7 +3951,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassShieldCrossed1 = RuneIconData(
     id: "glass-shield-crossed-1",
     name: "Shield Crossed 1",
-    category: "misc",
+    category: "security",
     tags: ["glass", "shield", "crossed"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {
@@ -3944,7 +3962,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassShoppingBag = RuneIconData(
     id: "glass-shopping-bag",
     name: "Shopping Bag",
-    category: "misc",
+    category: "commerce",
     tags: ["glass", "shopping", "bag"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-shopping-bag.svg"},
@@ -3953,7 +3971,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassShoppingBag2 = RuneIconData(
     id: "glass-shopping-bag-2",
     name: "Shopping Bag 2",
-    category: "misc",
+    category: "commerce",
     tags: ["glass", "shopping", "bag"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-shopping-bag-2.svg"},
@@ -3962,7 +3980,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassSkip2 = RuneIconData(
     id: "glass-skip-2",
     name: "Skip 2",
-    category: "misc",
+    category: "media",
     tags: ["glass", "skip"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-skip-2.svg"},
@@ -3989,7 +4007,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassSquareInfo2 = RuneIconData(
     id: "glass-square-info-2",
     name: "Square Info 2",
-    category: "misc",
+    category: "feedback",
     tags: ["glass", "square", "info"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-square-info-2.svg"},
@@ -4007,7 +4025,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassStop2 = RuneIconData(
     id: "glass-stop-2",
     name: "Stop 2",
-    category: "misc",
+    category: "media",
     tags: ["glass", "stop"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-stop-2.svg"},
@@ -4016,7 +4034,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassStopCircle2 = RuneIconData(
     id: "glass-stop-circle-2",
     name: "Stop Circle 2",
-    category: "misc",
+    category: "media",
     tags: ["glass", "stop", "circle"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-stop-circle-2.svg"},
@@ -4034,7 +4052,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassTablet = RuneIconData(
     id: "glass-tablet",
     name: "Tablet",
-    category: "misc",
+    category: "hardware",
     tags: ["glass", "tablet"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-tablet.svg"},
@@ -4043,7 +4061,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassTag = RuneIconData(
     id: "glass-tag",
     name: "Tag",
-    category: "misc",
+    category: "commerce",
     tags: ["glass", "tag"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-tag.svg"},
@@ -4061,7 +4079,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassTelevisionOld = RuneIconData(
     id: "glass-television-old",
     name: "Television Old",
-    category: "misc",
+    category: "hardware",
     tags: ["glass", "television", "old"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-television-old.svg"},
@@ -4119,7 +4137,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassUnlocked2 = RuneIconData(
     id: "glass-unlocked-2",
     name: "Unlocked 2",
-    category: "misc",
+    category: "security",
     tags: ["glass", "unlocked"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-unlocked-2.svg"},
@@ -4148,7 +4166,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassVideo2 = RuneIconData(
     id: "glass-video-2",
     name: "Video 2",
-    category: "misc",
+    category: "media",
     tags: ["glass", "video"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-video-2.svg"},
@@ -4157,7 +4175,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassVideos2 = RuneIconData(
     id: "glass-videos-2",
     name: "Videos 2",
-    category: "misc",
+    category: "media",
     tags: ["glass", "videos"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-videos-2.svg"},
@@ -4195,7 +4213,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassWallet = RuneIconData(
     id: "glass-wallet",
     name: "Wallet",
-    category: "commerce",
+    category: "finance",
     tags: ["glass", "wallet"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-wallet.svg"},
@@ -4204,7 +4222,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassWallet1 = RuneIconData(
     id: "glass-wallet-1",
     name: "Wallet 1",
-    category: "commerce",
+    category: "finance",
     tags: ["glass", "wallet"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-wallet-1.svg"},
@@ -4213,7 +4231,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassWhatsapp = RuneIconData(
     id: "glass-whatsapp",
     name: "Whatsapp",
-    category: "misc",
+    category: "communication",
     tags: ["glass", "whatsapp"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-whatsapp.svg"},
@@ -4222,7 +4240,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassWifiWeak2 = RuneIconData(
     id: "glass-wifi-weak-2",
     name: "Wifi Weak 2",
-    category: "misc",
+    category: "hardware",
     tags: ["glass", "wifi", "weak"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-wifi-weak-2.svg"},
@@ -4240,7 +4258,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassFloppyDiskSave = RuneIconData(
     id: "glass-floppy-disk-save",
     name: "floppy-disk-save",
-    category: "misc",
+    category: "files",
     tags: ["glass", "floppy-disk-save"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {
@@ -4262,7 +4280,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassMountain = RuneIconData(
     id: "glass-mountain",
     name: "mountain",
-    category: "misc",
+    category: "weather",
     tags: ["glass", "mountain"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-mountain.svg"},
@@ -4271,7 +4289,7 @@ abstract final class RuneIcons {
   static const RuneIconData glassMountain2 = RuneIconData(
     id: "glass-mountain-2",
     name: "mountain 2",
-    category: "misc",
+    category: "weather",
     tags: ["glass", "mountain"],
     defaultStyle: RuneIconStyle.glass,
     assetPaths: {RuneIconStyle.glass: "assets/glass/glass-mountain-2.svg"},
@@ -4441,6 +4459,7 @@ abstract final class RuneIcons {
     cloudUpload,
     earth,
     moon,
+    plant,
     sun,
     sunrise,
     sunset,
@@ -4585,6 +4604,7 @@ abstract final class RuneIcons {
     glassPeople5,
     glassPieChart12,
     glassPieChart22,
+    glassPlant,
     glassPlay2,
     glassPointer,
     glassPound2,
@@ -4801,6 +4821,7 @@ abstract final class RuneIcons {
     "nature-cloud-upload": cloudUpload,
     "nature-earth": earth,
     "nature-moon": moon,
+    "nature-plant": plant,
     "nature-sun": sun,
     "nature-sunrise": sunrise,
     "nature-sunset": sunset,
@@ -4945,6 +4966,7 @@ abstract final class RuneIcons {
     "glass-people-5": glassPeople5,
     "glass-pie-chart-1-2": glassPieChart12,
     "glass-pie-chart-2-2": glassPieChart22,
+    "glass-plant": glassPlant,
     "glass-play-2": glassPlay2,
     "glass-pointer": glassPointer,
     "glass-pound-2": glassPound2,

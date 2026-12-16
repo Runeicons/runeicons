@@ -49,19 +49,22 @@
     "access": "public"
   },
   "scripts": {
-    "generate": "bun run scripts/build.ts && bun run scripts/build-brands.ts",
-    "build": "bun run generate && rm -rf dist && tsc -p tsconfig.build.json",
+    "generate": "tsx scripts/build.ts && tsx scripts/build-brands.ts",
+    "build": "pnpm run generate && rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "test": "bun run generate && bun run typecheck && bun test",
-    "prepublishOnly": "bun run build && bun run typecheck && bun test"
+    "test": "pnpm run generate && pnpm run typecheck && vitest run",
+    "prepublishOnly": "pnpm run build && pnpm run typecheck && vitest run"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
-    "@types/react": "^19.3.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "typescript": "^5.9.3"
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "react": "^19.0.0",

@@ -1,5 +1,6 @@
 import { transform } from "@astrojs/compiler";
-import { expect, test } from "bun:test";
+import { readFile } from "node:fs/promises";
+import { expect, test } from "vitest";
 
 import { availableTypes, buildSvg, getIconById, searchIcons } from "../src/icons";
 import { ICONS } from "../src/icons.generated";
@@ -16,7 +17,7 @@ test("icon data covers the core set", () => {
 });
 
 test("RuneIcon.astro compiles and renders the icon markup", async () => {
-  const source = await Bun.file(new URL("../src/RuneIcon.astro", import.meta.url)).text();
+  const source = await readFile(new URL("../src/RuneIcon.astro", import.meta.url), "utf8");
   const result = await transform(source);
   expect(result.code).toContain("getIconById");
   expect(result.code).toContain("unescapeHTML(variant.markup)");

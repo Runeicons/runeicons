@@ -8,10 +8,10 @@ import 'package:runeicons/runeicons.dart';
 
 void main() {
   test('exports the complete generated catalog', () {
-    expect(RuneIcons.all, hasLength(357));
+    expect(RuneIcons.all, hasLength(359));
     expect(
       RuneIcons.all.where((icon) => icon.supports(RuneIconStyle.normal)),
-      hasLength(220),
+      hasLength(221),
     );
     expect(
       RuneIcons.all.where((icon) => icon.supports(RuneIconStyle.duotone)),
@@ -27,7 +27,7 @@ void main() {
     );
     expect(
       RuneIcons.all.where((icon) => icon.supports(RuneIconStyle.glass)),
-      hasLength(135),
+      hasLength(136),
     );
   });
 

@@ -600,7 +600,8 @@ export function createEditorSvgMarkup(
       ? buildIconGradientDefs(state.gradient, viewBox)
       : "";
   const exportFilter = buildExportFilter(state);
-  const defs = [document.defs, gradientDefs, exportFilter].filter(Boolean).join("");
+  const iconDefs = document.defs?.replace(/^<defs\b[^>]*>|<\/defs>$/g, "") ?? "";
+  const defs = [iconDefs, gradientDefs, exportFilter].filter(Boolean).join("");
   const centreX = vbX + vbW / 2;
   const centreY = vbY + vbH / 2;
   const flipScaleX = state.flipH ? -1 : 1;
@@ -657,7 +658,7 @@ export function createEditorSvgMarkup(
 
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${state.width}" height="${state.height}" viewBox="${document.viewBox}" fill="none">`,
-    defs ? `<defs>${defs.replace(/^<defs\b[^>]*>|<\/defs>$/g, "")}</defs>` : "",
+    defs ? `<defs>${defs}</defs>` : "",
     hasBackground
       ? `<rect x="${vbX}" y="${vbY}" width="${vbW}" height="${vbH}" rx="${rx}" ry="${rx}" fill="${backgroundFill}"/>`
       : "",

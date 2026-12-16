@@ -35,14 +35,16 @@
     "runeicons"
   ],
   "scripts": {
-    "generate": "bun run scripts/build.ts",
-    "build": "bun run generate && tsc -p tsconfig.build.json",
+    "generate": "tsx scripts/build.ts",
+    "build": "pnpm run generate && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "test": "bun run generate && bun run typecheck && bun test",
-    "prepublishOnly": "bun run test && bun run build"
+    "test": "pnpm run generate && pnpm run typecheck && vitest run",
+    "prepublishOnly": "pnpm run test && pnpm run build"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
-    "typescript": "^5.9.3"
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }

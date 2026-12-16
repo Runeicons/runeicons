@@ -106,15 +106,8 @@ export interface IconData {
 
 export type IconCategory =
   | "all"
-  | "outline"
-  | "filled"
-  | "duotone"
-  | "brand"
   | "custom"
   | "action"
-  | "shapes"
-  | "emojis"
-  | "food"
   | "accessibility"
   | "commerce"
   | "communication"
@@ -128,8 +121,8 @@ export type IconCategory =
   | "metrics"
   | "misc"
   | "navigation"
+  | "security"
   | "feedback"
-  | "system"
   | "time"
   | "users"
   | "weather";

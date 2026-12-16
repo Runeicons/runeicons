@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, test } from "vitest";
 
 import { BRANDS } from "../src/brands.generated";
 import { brandGroups, buildBrandSvg, getBrandBySlug, searchBrands } from "../src/brands";

@@ -44,6 +44,8 @@ const SORTED_LOGOS = [...BRAND_LOGOS].sort((a, b) => {
   return left < right ? -1 : left > right ? 1 : a.slug < b.slug ? -1 : 1;
 });
 
+const KNOWN_SLUGS = new Set(BRAND_LOGOS.map((logo) => logo.slug));
+
 const svgCache = new Map<string, string>();
 
 async function loadSvg(logo: BrandLogo) {
@@ -187,8 +189,10 @@ export function BrandsView() {
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState("All");
   const [onlyLiked, setOnlyLiked] = useState(false);
-  const liked = useBrandLikesStore((state) => state.liked);
+  const storedLiked = useBrandLikesStore((state) => state.liked);
   const toggle = useBrandLikesStore((state) => state.toggle);
+
+  const liked = useMemo(() => storedLiked.filter((slug) => KNOWN_SLUGS.has(slug)), [storedLiked]);
 
   useEffect(() => {
     void useBrandLikesStore.persist.rehydrate();

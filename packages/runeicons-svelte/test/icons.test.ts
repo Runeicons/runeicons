@@ -1,5 +1,5 @@
-import { afterAll, expect, test } from "bun:test";
-import { rm } from "node:fs/promises";
+import { afterAll, expect, test } from "vitest";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import { compile } from "svelte/compiler";
 import { render } from "svelte/server";
 
@@ -11,9 +11,9 @@ const TMP = new URL("../src/RuneIcon.compiled.tmp.js", import.meta.url);
 afterAll(() => rm(TMP, { force: true }));
 
 async function renderIcon(props: Record<string, unknown>): Promise<string> {
-  const source = await Bun.file(new URL("../src/RuneIcon.svelte", import.meta.url)).text();
+  const source = await readFile(new URL("../src/RuneIcon.svelte", import.meta.url), "utf8");
   const { js } = compile(source, { generate: "server", filename: "RuneIcon.svelte" });
-  await Bun.write(TMP, js.code);
+  await writeFile(TMP, js.code);
   const { default: RuneIcon } = await import(TMP.href);
   return render(RuneIcon, { props }).html;
 }

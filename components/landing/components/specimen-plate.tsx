@@ -45,6 +45,7 @@ interface ParsedPath {
 
 interface Vector {
   kind: "vector";
+  type: IconType;
   vb: string;
   paths: ParsedPath[];
   anchors: [number, number][];
@@ -115,6 +116,7 @@ const loadSvg = async (url: string) => {
   const cached = svgCache.get(url);
   if (cached) return cached;
   const res = await fetch(url);
+  if (!res.ok) throw new Error(`SVG fetch failed: ${res.status}`);
   const text = await res.text();
   const doc = new DOMParser().parseFromString(text, "image/svg+xml");
   const svg = doc.querySelector("svg");
@@ -164,6 +166,7 @@ const SpecimenPlate = ({ iconType, onChange, paused, icon }: SpecimenPlateProps)
 
   const [view, setView] = useState<View>({
     kind: "vector",
+    type: "normal",
     vb: "0 0 24 24",
     paths: DEFAULT_PATHS,
     anchors: extractAnchors(DEFAULT_PATHS),
@@ -210,16 +213,19 @@ const SpecimenPlate = ({ iconType, onChange, paused, icon }: SpecimenPlateProps)
         alive = false;
       };
     }
-    loadSvg(url).then(({ vb, paths }) => {
-      if (!alive) return;
-      setView({
-        kind: "vector",
-        vb,
-        paths,
-        anchors: iconType === "normal" ? extractAnchors(paths) : [],
-        key,
-      });
-    });
+    loadSvg(url)
+      .then(({ vb, paths }) => {
+        if (!alive) return;
+        setView({
+          kind: "vector",
+          type: iconType,
+          vb,
+          paths,
+          anchors: iconType === "normal" ? extractAnchors(paths) : [],
+          key,
+        });
+      })
+      .catch(() => {});
     return () => {
       alive = false;
     };
@@ -229,20 +235,16 @@ const SpecimenPlate = ({ iconType, onChange, paused, icon }: SpecimenPlateProps)
   const stats =
     view.kind === "glass"
       ? ["layered", "blur + highlight"]
-      : iconType === "pixelated"
+      : view.type === "pixelated"
         ? [`${view.paths.length} cells`, "no curves"]
-        : iconType === "normal"
+        : view.type === "normal"
           ? [`${view.anchors.length} anchors`, `${strokeWidth ?? 2}px stroke`]
-          : iconType === "duotone"
+          : view.type === "duotone"
             ? [`${view.paths.length} paths`, "2 layers"]
             : [`${view.paths.length} paths`, "solid"];
   const cycling = !paused && !shouldReduceMotion && inView;
 
   const strokePaths = view.kind === "vector" ? view.paths.filter((p) => p.stroke) : [];
-  const isDetailStroke = (s: string | null) => s === "#DDDDDD" || s === "#F3F3F3";
-  const duoBase = view.kind === "vector" ? view.paths.filter((p) => !isDetailStroke(p.stroke)) : [];
-  const duoDetail =
-    view.kind === "vector" ? view.paths.filter((p) => isDetailStroke(p.stroke)) : [];
 
   return (
     <div
@@ -338,49 +340,23 @@ const SpecimenPlate = ({ iconType, onChange, paused, icon }: SpecimenPlateProps)
                 <image href={view.url} x="0" y="0" width="24" height="24" />
               ) : (
                 <svg x="0" y="0" width="24" height="24" viewBox={view.vb} overflow="visible">
-                  {iconType === "pixelated" ? (
+                  {view.type === "pixelated" ? (
                     view.paths.map((cell, i) => <path key={i} d={cell.d} fill="currentColor" />)
-                  ) : iconType === "duotone" ? (
-                    <>
-                      {duoBase.map((p, i) => (
+                  ) : view.type === "duotone" ? (
+                    <g data-duotone-art="">
+                      {view.paths.map((p, i) => (
                         <path
-                          key={`b-${i}`}
+                          key={`d-${i}`}
                           d={p.d}
-                          stroke={
-                            p.stroke === "white" || p.stroke === "#A4A5A6"
-                              ? undefined
-                              : (p.stroke ?? undefined)
-                          }
-                          className={
-                            p.stroke === "white"
-                              ? "stroke-background"
-                              : p.stroke === "#A4A5A6"
-                                ? "stroke-foreground"
-                                : undefined
-                          }
+                          stroke={p.stroke ?? undefined}
                           strokeWidth={p.strokeWidth ?? undefined}
                           strokeLinecap="round"
                           strokeLinejoin="round"
                           fill={p.fill && p.fill !== "none" ? p.fill : "none"}
                         />
                       ))}
-                      {duoDetail.map((p, i) => {
-                        const sp = strokeProps(p);
-                        return (
-                          <path
-                            key={`d-${i}`}
-                            d={p.d}
-                            stroke={sp.stroke}
-                            className={sp.className}
-                            strokeWidth={p.strokeWidth ?? undefined}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            fill={p.fill && p.fill !== "none" ? p.fill : "none"}
-                          />
-                        );
-                      })}
-                    </>
-                  ) : iconType === "fill" ? (
+                    </g>
+                  ) : view.type === "fill" ? (
                     view.paths.map((p, i) => {
                       const sp = strokeProps(p);
                       return (
