@@ -343,17 +343,19 @@ const SpecimenPlate = ({ iconType, onChange, paused, icon }: SpecimenPlateProps)
                   {view.type === "pixelated" ? (
                     view.paths.map((cell, i) => <path key={i} d={cell.d} fill="currentColor" />)
                   ) : view.type === "duotone" ? (
-                    view.paths.map((p, i) => (
-                      <path
-                        key={`d-${i}`}
-                        d={p.d}
-                        stroke={p.stroke ?? undefined}
-                        strokeWidth={p.strokeWidth ?? undefined}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        fill={p.fill && p.fill !== "none" ? p.fill : "none"}
-                      />
-                    ))
+                    <g data-duotone-art="">
+                      {view.paths.map((p, i) => (
+                        <path
+                          key={`d-${i}`}
+                          d={p.d}
+                          stroke={p.stroke ?? undefined}
+                          strokeWidth={p.strokeWidth ?? undefined}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          fill={p.fill && p.fill !== "none" ? p.fill : "none"}
+                        />
+                      ))}
+                    </g>
                   ) : view.type === "fill" ? (
                     view.paths.map((p, i) => {
                       const sp = strokeProps(p);

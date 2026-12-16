@@ -10,12 +10,12 @@ export interface GeneratedIcon {
 }
 
 export const ICON_COUNTS = {
-  total: 917,
-  normal: 220,
+  total: 919,
+  normal: 221,
   duotone: 218,
   fill: 129,
   pixelated: 215,
-  glass: 135,
+  glass: 136,
 } as const;
 
 export const GENERATED_ICONS: GeneratedIcon[] = [
@@ -365,6 +365,7 @@ export const GENERATED_ICONS: GeneratedIcon[] = [
   {"id":"glass-people-5","name":"People 5","style":"glass","category":"users","tags":["glass","people"],"file":"glass/People 5.svg"},
   {"id":"glass-pie-chart-1-2","name":"Pie Chart 1 2","style":"glass","category":"misc","tags":["glass","pie","chart"],"file":"glass/PieChart1 2.svg"},
   {"id":"glass-pie-chart-2-2","name":"Pie Chart 2 2","style":"glass","category":"misc","tags":["glass","pie","chart"],"file":"glass/PieChart2 2.svg"},
+  {"id":"glass-plant","name":"Plant","style":"glass","category":"misc","tags":["glass","plant"],"file":"glass/Plant.svg"},
   {"id":"glass-play-2","name":"Play 2","style":"glass","category":"media","tags":["glass","play"],"file":"glass/Play 2.svg"},
   {"id":"glass-pointer","name":"Pointer","style":"glass","category":"misc","tags":["glass","pointer"],"file":"glass/Pointer.svg"},
   {"id":"glass-pound-2","name":"Pound 2","style":"glass","category":"misc","tags":["glass","pound"],"file":"glass/Pound 2.svg"},
@@ -725,6 +726,7 @@ export const GENERATED_ICONS: GeneratedIcon[] = [
   {"id":"nature-moon","name":"Moon","style":"fill","category":"weather","tags":["weather","moon"],"file":"fill/nature/moon.svg"},
   {"id":"nature-moon","name":"Moon","style":"normal","category":"weather","tags":["weather","moon"],"file":"normal/nature/moon.svg"},
   {"id":"nature-moon","name":"Moon","style":"pixelated","category":"weather","tags":["weather","moon"],"file":"pixelated/nature/moon.svg"},
+  {"id":"nature-plant","name":"Plant","style":"normal","category":"weather","tags":["weather","plant"],"file":"normal/nature/plant.svg"},
   {"id":"nature-sun","name":"Sun","style":"duotone","category":"weather","tags":["weather","sun"],"file":"duotone/nature/sun.svg"},
   {"id":"nature-sun","name":"Sun","style":"fill","category":"weather","tags":["weather","sun"],"file":"fill/nature/sun.svg"},
   {"id":"nature-sun","name":"Sun","style":"normal","category":"weather","tags":["weather","sun"],"file":"normal/nature/sun.svg"},

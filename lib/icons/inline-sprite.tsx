@@ -19,12 +19,25 @@ function prefixIds(svgText: string, type: IconType): string {
     .replace(/(\b(?:xlink:)?href=")#([^"]+)"/g, (_m, attr, id) => `${attr}#${p}${id}"`);
 }
 
+// #DDDDDD details vanish on the light background. A var() style reaches <use> clones, an attribute selector does not.
+function themeDuotoneDetails(doc: Document) {
+  for (const el of Array.from(doc.querySelectorAll<SVGElement>("[stroke], [fill]"))) {
+    if (el.closest("mask, clipPath")) continue;
+    for (const prop of ["stroke", "fill"] as const) {
+      if (el.getAttribute(prop)?.toUpperCase() === "#DDDDDD") {
+        el.style.setProperty(prop, "var(--rune-duotone-detail, #DDDDDD)");
+      }
+    }
+  }
+}
+
 async function loadInlineSprite(type: IconType): Promise<void> {
   const res = await fetch(getSpriteFile(type));
   if (!res.ok) throw new Error(`Failed to load sprite ${type}: ${res.status}`);
   const text = prefixIds(await res.text(), type);
   const doc = new DOMParser().parseFromString(text, "image/svg+xml");
   if (doc.querySelector("parsererror")) throw new Error(`Invalid sprite ${type}`);
+  if (type === "duotone") themeDuotoneDetails(doc);
 
   // display:none would break gradients, so the container is kept out of layout instead.
   const container = document.createElementNS("http://www.w3.org/2000/svg", "svg");

@@ -873,3 +873,16 @@ svg[data-offscreen] .relaunchArrow {
   font-weight: 600;
   color: var(--foreground);
 }
+/* Duotone details (#DDDDDD) almost vanish on the light background, so the site darkens them in light mode. Source SVGs and downloads keep #DDDDDD. Sprite paths read the variable through an inline style (see lib/icons/inline-sprite.tsx). */
+:root {
+  --rune-duotone-detail: #5e6164;
+}
+.dark {
+  --rune-duotone-detail: #dddddd;
+}
+[data-duotone-art] [stroke="#DDDDDD" i]:not(mask *) {
+  stroke: var(--rune-duotone-detail);
+}
+[data-duotone-art] [fill="#DDDDDD" i]:not(mask *) {
+  fill: var(--rune-duotone-detail);
+}

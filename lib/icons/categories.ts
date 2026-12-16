@@ -20,6 +20,6 @@ export const ICON_CATEGORIES: { value: IconCategory; label: string }[] = [
   { value: "security", label: "Security" },
   { value: "time", label: "Time" },
   { value: "users", label: "Users" },
-  { value: "weather", label: "Weather" },
+  { value: "weather", label: "Nature & Weather" },
   { value: "custom", label: "Custom" },
 ];
