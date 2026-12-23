@@ -10597,6 +10597,17 @@ export const BRAND_LOGOS: BrandLogo[] = [
     "tone": "light"
   },
   {
+    "slug": "nano",
+    "name": "Nano",
+    "group": "Crypto & web3",
+    "site": "https://nano.org/",
+    "guidelines": "https://assets.nano.org/",
+    "file": "/brand-logos/nano.svg",
+    "license": "CC0-1.0",
+    "tier": "permissive",
+    "tone": "light"
+  },
+  {
     "slug": "hardhat",
     "name": "Hardhat",
     "group": "Crypto & web3",

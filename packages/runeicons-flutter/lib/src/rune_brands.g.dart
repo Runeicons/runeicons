@@ -10862,6 +10862,17 @@ abstract final class RuneBrands {
     assetPath: "assets/brands/monero.svg",
   );
 
+  static const RuneBrandData nano = RuneBrandData(
+    slug: "nano",
+    name: "Nano",
+    group: "Crypto & web3",
+    site: "https://nano.org/",
+    guidelines: "https://assets.nano.org/",
+    license: "CC0-1.0",
+    tier: RuneBrandTier.permissive,
+    assetPath: "assets/brands/nano.svg",
+  );
+
   static const RuneBrandData hardhat = RuneBrandData(
     slug: "hardhat",
     name: "Hardhat",
@@ -13667,6 +13678,7 @@ abstract final class RuneBrands {
     trustWallet,
     algorand,
     monero,
+    nano,
     hardhat,
     alchemy,
     ipfs,
