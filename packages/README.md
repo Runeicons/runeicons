@@ -14,8 +14,8 @@ Platform packages for Rune Icons. Most of them are JavaScript packages in the ro
 | `runeicons-react-native` | `npm install runeicons-react-native react-native-svg` | npm                               | React Native components (standalone pnpm project)  |
 | `runeicons-flutter`      | not published yet                                     | source in this repository         | Flutter package (Dart, standalone)                 |
 | `runeicons-mcp`          | `npx -y runeicons-mcp`                                | npm                               | MCP server for AI agents                           |
-| `runeicons-vscode`       | not on npm                                            | VS Code Marketplace or `.vsix`    | VS Code extension (private package)                |
-| `runeicons-figma`        | not on npm                                            | Figma Community or local manifest | Figma plugin (private package)                     |
+| `runeicons-vscode`       | not published yet                                     | local `.vsix` build               | VS Code extension (private package)                |
+| `runeicons-figma`        | not published yet                                     | local manifest                    | Figma plugin (private package)                     |
 | `runeicons-brands`       | `npm install runeicons-brands`                        | npm                               | 1,100+ brand logos as SVG files, with license data |
 
 `runeicons-flutter` uses the same name as the npm `runeicons` package. It is meant for pub.dev, a different registry, but it is not published there yet.
@@ -30,8 +30,8 @@ Platform packages for Rune Icons. Most of them are JavaScript packages in the ro
 - **React Native**: use `runeicons-react-native`, which needs `react-native-svg`.
 - **Flutter**: the package is not on pub.dev yet. Its source is in `packages/runeicons-flutter`.
 - **AI agents (Claude Desktop, Cursor, VS Code and other MCP clients)**: run `runeicons-mcp`. It gives agents search and get-icon tools. See its README for client configuration.
-- **Editing in VS Code**: install the `runeicons-vscode` extension. It is a private package, so it is not on npm.
-- **Designing in Figma**: install the `runeicons-figma` plugin. It is a private package, so it is not on npm.
+- **Editing in VS Code**: the `runeicons-vscode` extension is not on the VS Code Marketplace yet. Build and install it locally with the steps in [its README](runeicons-vscode/README.md).
+- **Designing in Figma**: the `runeicons-figma` plugin is not on Figma Community yet. Build and load it locally with the steps in [its README](runeicons-figma/README.md).
 - **Brand logos (OpenAI, React, Stripe and so on)**: `runeicons-react` (`runeicons-react/brands`), `runeicons-mcp` (`search_brands` and `get_brand`), `runeicons-figma` (the Brands tab) and `runeicons-flutter` (`RuneBrand`) include them. For any other platform, use `runeicons-brands`.
 
 Brand logos are other companies' trademarks, shown for identification only. They are not covered by Rune Icons' Apache 2.0 license, and each keeps its own license. See `public/brand-logos/NOTICE.md`.
