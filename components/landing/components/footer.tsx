@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { BrandMark } from "@/app/brand-mark";
-import { GITHUB_REPO, X_URL } from "@/lib/site";
+import { GITHUB_REPO, PORTFOLIO_URL, X_URL } from "@/lib/site";
 
 import FooterWordmark from "./footer-wordmark";
 
@@ -30,7 +30,7 @@ const columns: { heading: string; links: FooterLinkItem[] }[] = [
   {
     heading: "Team",
     links: [
-      { title: "Nexvyn", href: X_URL, external: true },
+      { title: "Nexvyn", href: PORTFOLIO_URL, external: true },
       { title: "Vansh", href: "https://x.com/vansh1029", external: true },
       { title: "Abhinav", href: "https://x.com/Abhinavstwt", external: true },
       { title: "Mohit", href: "https://x.com/mohitmehtre", external: true },

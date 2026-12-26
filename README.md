@@ -1,52 +1,25 @@
-<p align="center">
-  <a href="https://runeicons.com">
-    <img src="https://avatars.githubusercontent.com/u/334137457?v=4&s=192" alt="Rune Icons" width="96" height="96" />
-  </a>
-</p>
+[![Rune Icons](public/og-image.png)](https://runeicons.com)
 
-<h1 align="center">Rune Icons</h1>
+**Open-source icons in five styles. Customize, copy, and make them your own.**
 
-<p align="center">
-  An open-source icon library where every glyph comes in five styles:<br />
-  outline, duotone, fill, pixelated, and glass.
-</p>
+[![Website](https://img.shields.io/badge/Website-runeicons.com-7c5cff?style=flat-square)![License](https://img.shields.io/badge/Icons-Apache_2.0-7c5cff?style=flat-square)](https://runeicons.com)
 
-<p align="center">
-  <b>350+ icons in 900+ variants</b> · free and open-source · copy any icon as SVG or JSX.
-</p>
-
-<p align="center">
-  <a href="https://runeicons.com"><img alt="Website" src="https://img.shields.io/badge/Website-runeicons.com-7c5cff?style=flat-square" /></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/Icons-Apache_2.0-7c5cff?style=flat-square" /></a>
-  <!-- npm-total:start -->
-  <a href="#npm-packages"><img alt="total downloads" src="https://img.shields.io/badge/total%20downloads-59%2C100-7c5cff?style=flat-square" /></a>
-  <a href="#npm-packages"><img alt="downloads last 30 days" src="https://img.shields.io/badge/last%2030%20days-53%2C412-7c5cff?style=flat-square" /></a>
-  <!-- npm-total:end -->
-</p>
-
-<p align="center">
-  <a href="https://runeicons.com"><b>Browse icons →</b></a> ·
-  <a href="https://runeicons.com/brands"><b>Brand logos →</b></a> ·
-  <a href="CONTRIBUTING.md"><b>Contributing →</b></a>
-</p>
+[![Total npm downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fwww.runeicons.com%2Fapi%2Fnpm-downloads&style=flat-square)](#npm-packages) [![Last 30 days](https://img.shields.io/endpoint?url=https%3A%2F%2Fwww.runeicons.com%2Fapi%2Fnpm-downloads%3Fperiod%3Dmonth&style=flat-square)](#npm-packages)
 
 ## npm packages
 
-Download counts come straight from the npm registry. A download is not a unique person: CI runs and repeat installs count too.
+Live npm badges show published versions and download activity for each package. Badges refresh automatically; downloads include repeat installs and CI runs.
 
-<!-- npm-stats:start -->
-| Package | Version on npm | Last 30 days | All-time |
-| :------ | :------------- | -----------: | -------: |
-| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/javascript.svg" alt="" width="20" height="20" align="center" /> [`runeicons`](https://www.npmjs.com/package/runeicons) | 0.1.0 | 1,586 | 2,341 |
-| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/react.svg" alt="" width="20" height="20" align="center" /> [`runeicons-react`](https://www.npmjs.com/package/runeicons-react) | 0.1.1 | 50,339 | 51,933 |
-| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/react.svg" alt="" width="20" height="20" align="center" /> [`runeicons-react-native`](https://www.npmjs.com/package/runeicons-react-native) | 0.1.0 | 278 | 774 |
-| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/vuejs.svg" alt="" width="20" height="20" align="center" /> [`runeicons-vue`](https://www.npmjs.com/package/runeicons-vue) | 0.1.0 | 68 | 537 |
-| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/svelte.svg" alt="" width="20" height="20" align="center" /> [`runeicons-svelte`](https://www.npmjs.com/package/runeicons-svelte) | 0.1.0 | 67 | 604 |
-| <img src="https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/astro.svg" alt="" width="20" height="20" align="center" /> [`runeicons-astro`](https://www.npmjs.com/package/runeicons-astro) | 0.1.0 | 258 | 879 |
-| <img src="https://avatars.githubusercontent.com/u/334137457?v=4&s=40" alt="" width="20" height="20" align="center" /> [`runeicons-brands`](https://www.npmjs.com/package/runeicons-brands) | 0.1.0 | 444 | 999 |
-| <img src="https://cdn.simpleicons.org/modelcontextprotocol/7c5cff" alt="" width="20" height="20" align="center" /> [`runeicons-mcp`](https://www.npmjs.com/package/runeicons-mcp) | 0.1.0 | 372 | 1,033 |
-| **All 8 packages** | | **53,412** | **59,100** |
-<!-- npm-stats:end -->
+| Package                                                                                                                                                                 | npm version                                                                                                                                                           | Monthly downloads                                                                                                                                                            | Total downloads                                                                                                                                                            |
+| :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| ![](https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/javascript.svg) [`runeicons`](https://www.npmjs.com/package/runeicons)                      | [![npm version](https://img.shields.io/npm/v/runeicons.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons)                           | [![Monthly downloads](https://img.shields.io/npm/dm/runeicons.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons)                           | [![Total downloads](https://img.shields.io/npm/dt/runeicons.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons)                           |
+| ![](https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/react.svg) [`runeicons-react`](https://www.npmjs.com/package/runeicons-react)               | [![npm version](https://img.shields.io/npm/v/runeicons-react.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-react)               | [![Monthly downloads](https://img.shields.io/npm/dm/runeicons-react.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-react)               | [![Total downloads](https://img.shields.io/npm/dt/runeicons-react.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-react)               |
+| ![](https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/react.svg) [`runeicons-react-native`](https://www.npmjs.com/package/runeicons-react-native) | [![npm version](https://img.shields.io/npm/v/runeicons-react-native.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-react-native) | [![Monthly downloads](https://img.shields.io/npm/dm/runeicons-react-native.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-react-native) | [![Total downloads](https://img.shields.io/npm/dt/runeicons-react-native.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-react-native) |
+| ![](https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/vuejs.svg) [`runeicons-vue`](https://www.npmjs.com/package/runeicons-vue)                   | [![npm version](https://img.shields.io/npm/v/runeicons-vue.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-vue)                   | [![Monthly downloads](https://img.shields.io/npm/dm/runeicons-vue.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-vue)                   | [![Total downloads](https://img.shields.io/npm/dt/runeicons-vue.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-vue)                   |
+| ![](https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/svelte.svg) [`runeicons-svelte`](https://www.npmjs.com/package/runeicons-svelte)            | [![npm version](https://img.shields.io/npm/v/runeicons-svelte.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-svelte)             | [![Monthly downloads](https://img.shields.io/npm/dm/runeicons-svelte.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-svelte)             | [![Total downloads](https://img.shields.io/npm/dt/runeicons-svelte.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-svelte)             |
+| ![](https://raw.githubusercontent.com/Runeicons/runeicons/main/public/brand/astro.svg) [`runeicons-astro`](https://www.npmjs.com/package/runeicons-astro)               | [![npm version](https://img.shields.io/npm/v/runeicons-astro.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-astro)               | [![Monthly downloads](https://img.shields.io/npm/dm/runeicons-astro.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-astro)               | [![Total downloads](https://img.shields.io/npm/dt/runeicons-astro.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-astro)               |
+| ![](https://avatars.githubusercontent.com/u/334137457?v=4&s=40) [`runeicons-brands`](https://www.npmjs.com/package/runeicons-brands)                                    | [![npm version](https://img.shields.io/npm/v/runeicons-brands.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-brands)             | [![Monthly downloads](https://img.shields.io/npm/dm/runeicons-brands.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-brands)             | [![Total downloads](https://img.shields.io/npm/dt/runeicons-brands.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-brands)             |
+| ![](https://cdn.simpleicons.org/modelcontextprotocol/7c5cff) [`runeicons-mcp`](https://www.npmjs.com/package/runeicons-mcp)                                             | [![npm version](https://img.shields.io/npm/v/runeicons-mcp.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-mcp)                   | [![Monthly downloads](https://img.shields.io/npm/dm/runeicons-mcp.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-mcp)                   | [![Total downloads](https://img.shields.io/npm/dt/runeicons-mcp.svg?style=flat-square&label=&color=7c5cff)](https://www.npmjs.com/package/runeicons-mcp)                   |
 
 ## Features
 
@@ -92,10 +65,6 @@ Most packages in `packages/` are part of the same pnpm workspace. Run one packag
 The `/brands` page lists logos of popular AI tools, languages, frameworks, databases, cloud platforms, design tools, and more. The files live in `public/brand-logos/` and the list, with each logo's license, official site, and brand guidelines link, is in `constants/brand-logos.ts`.
 
 These logos are trademarks of their owners and are **not** covered by Rune Icons' Apache 2.0 license. See `public/brand-logos/NOTICE.md`. Follow each brand's own guidelines, and do not alter their logos. If you own a logo and want it removed or corrected, open an issue.
-
-## Tech stack
-
-Next.js 16 · React 19 · Tailwind CSS v4 · pnpm
 
 ## Contributing
 

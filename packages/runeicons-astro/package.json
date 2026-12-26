@@ -46,7 +46,7 @@
   "devDependencies": {
     "@astrojs/compiler": "^4.0.0",
     "@types/node": "^24.0.0",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "tsx": "^4.20.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"

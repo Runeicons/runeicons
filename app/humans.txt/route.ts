@@ -8,8 +8,8 @@ Site: Rune Icons
 Role: Design and engineering
 
 Nexvyn: design engineering, https://nexvyn.dev
-Abhinav: software engineering, https://abhi.at
-Vansh: design engineering, https://vanshnagar.me
+Abhinav: software engineering
+Vansh: design engineering
 Mohit: software development
 
 /* THANKS */
