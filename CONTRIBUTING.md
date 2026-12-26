@@ -4,7 +4,7 @@ Welcome! Thank you for helping to make Rune Icons better. This guide covers setu
 
 ## Quick start
 
-Requires [Node.js](https://nodejs.org) 20+, [pnpm](https://pnpm.io) 10, and [Bun](https://bun.sh). pnpm installs dependencies; the icon scripts and package tests run on Bun.
+Requires [Node.js](https://nodejs.org) 22.23.4+ or 24, and [pnpm](https://pnpm.io) 10.
 
 1. **Fork and clone** the repository:
 
@@ -43,9 +43,8 @@ Requires [Node.js](https://nodejs.org) 20+, [pnpm](https://pnpm.io) 10, and [Bun
 | `public/pixelated/`                | Pixelated-style icon SVGs                                      |
 | `public/glass-icons/`              | Glass-style icon SVGs                                          |
 | `scripts/build-icon-manifest.ts`   | Manifest generator: scans `public/` and writes the manifest    |
-| `packages/`                        | Standalone platform packages, each with its own toolchain      |
-| `packages/runeicons-react-native/` | React Native package: SVGR-generated icons, own yarn workspace |
-| `docs/`                            | Architecture and behavior notes                                |
+| `packages/`                        | Platform packages, most of them in the root pnpm workspace     |
+| `packages/runeicons-react-native/` | React Native package: SVGR-generated icons, own pnpm workspace |
 
 > Never manually edit `lib/icons/manifest.generated.ts`. It is regenerated from the SVG files in `public/`.
 
@@ -65,14 +64,13 @@ pnpm icons:rn          # Regenerate the React Native icon components (see below)
 pnpm -r test           # Run the tests of every package in packages/
 ```
 
-`packages/runeicons-react-native` is a standalone Yarn project, so the root
+`packages/runeicons-react-native` is a standalone pnpm project, so the root
 `pnpm install` does not install its dependencies. Before running `icons:rn` for
 the first time, set it up once:
 
 ```bash
 cd packages/runeicons-react-native
-corepack enable   # activates the Yarn version the package pins
-yarn install
+pnpm install
 cd ../..
 ```
 
