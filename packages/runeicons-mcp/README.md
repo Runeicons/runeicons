@@ -272,7 +272,7 @@ List every brand group with its logo count. Use a group name as the `group` filt
 Example response, from the current brand set:
 
 ```text
-Brand logos: 1126 logos across 14 groups
+Brand logos: 1127 logos across 14 groups
 
 group                    logos
 ------------------------------

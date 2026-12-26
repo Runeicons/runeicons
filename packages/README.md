@@ -11,14 +11,14 @@ Platform packages for Rune Icons. Most of them are JavaScript packages in the ro
 | `runeicons-vue`          | `npm install runeicons-vue`                           | npm                               | Vue 3 component                                    |
 | `runeicons-svelte`       | `npm install runeicons-svelte`                        | npm                               | Svelte 5 component (ships source)                  |
 | `runeicons-astro`        | `npm install runeicons-astro`                         | npm                               | Astro component (ships source)                     |
-| `runeicons-react-native` | `npm install runeicons-react-native react-native-svg` | npm                               | React Native components (standalone Yarn project)  |
-| `runeicons-flutter`      | `flutter pub add runeicons`                           | pub.dev                           | Flutter package (Dart, standalone)                 |
+| `runeicons-react-native` | `npm install runeicons-react-native react-native-svg` | npm                               | React Native components (standalone pnpm project)  |
+| `runeicons-flutter`      | not published yet                                     | source in this repository         | Flutter package (Dart, standalone)                 |
 | `runeicons-mcp`          | `npx -y runeicons-mcp`                                | npm                               | MCP server for AI agents                           |
 | `runeicons-vscode`       | not on npm                                            | VS Code Marketplace or `.vsix`    | VS Code extension (private package)                |
 | `runeicons-figma`        | not on npm                                            | Figma Community or local manifest | Figma plugin (private package)                     |
 | `runeicons-brands`       | `npm install runeicons-brands`                        | npm                               | 1,100+ brand logos as SVG files, with license data |
 
-`runeicons-flutter` uses the same name as the npm `runeicons` package, but it is published to a different registry.
+`runeicons-flutter` uses the same name as the npm `runeicons` package. It is meant for pub.dev, a different registry, but it is not published there yet.
 
 ## Which package should I use
 
@@ -28,7 +28,7 @@ Platform packages for Rune Icons. Most of them are JavaScript packages in the ro
 - **Svelte 5 (including SvelteKit)**: use `runeicons-svelte`.
 - **Astro**: use `runeicons-astro`.
 - **React Native**: use `runeicons-react-native`, which needs `react-native-svg`.
-- **Flutter**: use `runeicons` from pub.dev.
+- **Flutter**: the package is not on pub.dev yet. Its source is in `packages/runeicons-flutter`.
 - **AI agents (Claude Desktop, Cursor, VS Code and other MCP clients)**: run `runeicons-mcp`. It gives agents search and get-icon tools. See its README for client configuration.
 - **Editing in VS Code**: install the `runeicons-vscode` extension. It is a private package, so it is not on npm.
 - **Designing in Figma**: install the `runeicons-figma` plugin. It is a private package, so it is not on npm.
@@ -40,7 +40,7 @@ The framework packages (`runeicons-react`, `runeicons-vue`, `runeicons-svelte`, 
 
 ## Running tests
 
-From the repository root (the JavaScript packages use [Bun](https://bun.sh) in their test scripts, so install Bun as well as pnpm):
+From the repository root:
 
 ```sh
 pnpm install
@@ -53,6 +53,6 @@ pnpm --filter runeicons-react test
 The standalone packages run their own commands:
 
 - `runeicons-flutter`: `cd packages/runeicons-flutter && flutter test`
-- `runeicons-react-native`: `cd packages/runeicons-react-native && yarn install && yarn typecheck && yarn lint`. It has no `test` script.
+- `runeicons-react-native`: `cd packages/runeicons-react-native && pnpm install && pnpm typecheck && pnpm lint`. It has no `test` script.
 
 The web deploy does not include this directory: `.vercelignore` excludes `/packages`.
