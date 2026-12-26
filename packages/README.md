@@ -4,19 +4,19 @@ Platform packages for Rune Icons. Most of them are JavaScript packages in the ro
 
 ## Packages
 
-| Package                  | Install                                               | Distributed via                   | What it is                                         |
-| :----------------------- | :---------------------------------------------------- | :-------------------------------- | :------------------------------------------------- |
-| `runeicons`              | `npm install runeicons`                               | npm                               | Core, framework-free SVG data and helpers          |
-| `runeicons-react`        | `npm install runeicons-react`                         | npm                               | React components, one per icon                     |
-| `runeicons-vue`          | `npm install runeicons-vue`                           | npm                               | Vue 3 component                                    |
-| `runeicons-svelte`       | `npm install runeicons-svelte`                        | npm                               | Svelte 5 component (ships source)                  |
-| `runeicons-astro`        | `npm install runeicons-astro`                         | npm                               | Astro component (ships source)                     |
-| `runeicons-react-native` | `npm install runeicons-react-native react-native-svg` | npm                               | React Native components (standalone pnpm project)  |
-| `runeicons-flutter`      | not published yet                                     | source in this repository         | Flutter package (Dart, standalone)                 |
-| `runeicons-mcp`          | `npx -y runeicons-mcp`                                | npm                               | MCP server for AI agents                           |
-| `runeicons-vscode`       | not published yet                                     | local `.vsix` build               | VS Code extension (private package)                |
-| `runeicons-figma`        | not published yet                                     | local manifest                    | Figma plugin (private package)                     |
-| `runeicons-brands`       | `npm install runeicons-brands`                        | npm                               | 1,100+ brand logos as SVG files, with license data |
+| Package                  | Install                                               | Distributed via           | What it is                                         |
+| :----------------------- | :---------------------------------------------------- | :------------------------ | :------------------------------------------------- |
+| `runeicons`              | `npm install runeicons`                               | npm                       | Core, framework-free SVG data and helpers          |
+| `runeicons-react`        | `npm install runeicons-react`                         | npm                       | React components, one per icon                     |
+| `runeicons-vue`          | `npm install runeicons-vue`                           | npm                       | Vue 3 component                                    |
+| `runeicons-svelte`       | `npm install runeicons-svelte`                        | npm                       | Svelte 5 component (ships source)                  |
+| `runeicons-astro`        | `npm install runeicons-astro`                         | npm                       | Astro component (ships source)                     |
+| `runeicons-react-native` | `npm install runeicons-react-native react-native-svg` | npm                       | React Native components (standalone pnpm project)  |
+| `runeicons-flutter`      | not published yet                                     | source in this repository | Flutter package (Dart, standalone)                 |
+| `runeicons-mcp`          | `npx -y runeicons-mcp`                                | npm                       | MCP server for AI agents                           |
+| `runeicons-vscode`       | not published yet                                     | local `.vsix` build       | VS Code extension (private package)                |
+| `runeicons-figma`        | not published yet                                     | local manifest            | Figma plugin (private package)                     |
+| `runeicons-brands`       | `npm install runeicons-brands`                        | npm                       | 1,100+ brand logos as SVG files, with license data |
 
 `runeicons-flutter` uses the same name as the npm `runeicons` package. It is meant for pub.dev, a different registry, but it is not published there yet.
 
