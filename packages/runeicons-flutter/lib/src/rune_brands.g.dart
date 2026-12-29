@@ -3980,6 +3980,17 @@ abstract final class RuneBrands {
     assetPath: "assets/brands/appveyor.svg",
   );
 
+  static const RuneBrandData zipline = RuneBrandData(
+    slug: "zipline",
+    name: "Zipline",
+    group: "Developer tools",
+    site: "https://zipline.fast",
+    guidelines: null,
+    license: "brand-use",
+    tier: RuneBrandTier.trademarkOnly,
+    assetPath: "assets/brands/zipline.svg",
+  );
+
   static const RuneBrandData codecov = RuneBrandData(
     slug: "codecov",
     name: "Codecov",
@@ -13066,6 +13077,7 @@ abstract final class RuneBrands {
     semaphoreci,
     drone,
     appveyor,
+    zipline,
     codecov,
     coveralls,
     sonarqubeForIde,
