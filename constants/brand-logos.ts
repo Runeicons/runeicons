@@ -3865,6 +3865,17 @@ export const BRAND_LOGOS: BrandLogo[] = [
     "tone": "light"
   },
   {
+    "slug": "zipline",
+    "name": "Zipline",
+    "group": "Developer tools",
+    "site": "https://zipline.fast",
+    "guidelines": null,
+    "file": "/brand-logos/zipline.svg",
+    "license": "brand-use",
+    "tier": "trademark-only",
+    "tone": "light"
+  },
+  {
     "slug": "codecov",
     "name": "Codecov",
     "group": "Developer tools",
